@@ -1,0 +1,9 @@
+{
+    "extension.description": "Jira 이슈의 로컬 컨텍스트 동기화",
+    "config.enabled": "이 폴더에서 Jira 사용; false는 상속된 연결을 비활성화합니다.",
+    "config.connectionId": "연결 식별자. Jira Sync 패널에서 관리합니다.",
+    "config.serverUrl": "Jira 주소(HTTPS). PAT는 SecretStorage에 별도로 저장됩니다.",
+    "config.workFolder": "이슈 폴더: 절대 경로 또는 작업 영역 폴더를 기준으로 한 상대 경로를 지정할 수 있습니다.",
+    "config.language": "Jira Sync 언어. auto는 VS Code 언어를 따르며 번역이 없으면 영어를 사용합니다.",
+    "config.customTranslationsFile": "확장 호스트 환경의 JSON 번역 파일 절대 경로(WSL: Linux 경로). i18n/en.json의 키를 사용하며 jiraSync.language보다 우선합니다. 누락된 키는 영어를 사용합니다. 비어 있음: 선택한 언어 사용. 파일 편집 후 창을 다시 로드하세요."
+}

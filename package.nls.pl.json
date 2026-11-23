@@ -1,0 +1,9 @@
+{
+    "extension.description": "Synchronizacja lokalnego kontekstu zgłoszeń Jira",
+    "config.enabled": "Używaj Jira dla tego folderu; false wyłącza dziedziczone połączenie.",
+    "config.connectionId": "Identyfikator połączenia. Zarządzany przez panel Jira Sync.",
+    "config.serverUrl": "Adres Jira (HTTPS). PAT jest przechowywany osobno w SecretStorage.",
+    "config.workFolder": "Folder zgłoszeń: ścieżka bezwzględna lub ścieżka względna wobec folderu obszaru roboczego.",
+    "config.language": "Język Jira Sync. auto używa języka VS Code; przy braku tłumaczenia używany jest angielski.",
+    "config.customTranslationsFile": "Bezwzględna ścieżka do pliku JSON z tłumaczeniami w środowisku hosta rozszerzeń (WSL: ścieżka Linux). Używa kluczy i18n/en.json i zastępuje jiraSync.language; brakujące klucze są po angielsku. Puste: wybrany język. Po edycji pliku przeładuj okno."
+}

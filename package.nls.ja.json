@@ -1,0 +1,9 @@
+{
+    "extension.description": "Jira 課題のローカルコンテキストを同期",
+    "config.enabled": "このフォルダーで Jira を使用します。false は継承した接続を無効にします。",
+    "config.connectionId": "接続識別子。Jira Sync パネルで管理します。",
+    "config.serverUrl": "Jira の URL（HTTPS）。PAT は SecretStorage に別途保存します。",
+    "config.workFolder": "課題フォルダー。絶対パス、またはワークスペースフォルダーを基準とする相対パスを指定できます。",
+    "config.language": "Jira Sync の言語。auto は VS Code の言語に従います。翻訳がない場合は英語を使用します。",
+    "config.customTranslationsFile": "拡張機能ホスト環境にある JSON 翻訳ファイルの絶対パス（WSL：Linux パス）。i18n/en.json のキーを使用し、jiraSync.language を上書きします。不足するキーは英語になります。空欄：選択した言語を使用。ファイル編集後はウィンドウを再読み込みしてください。"
+}

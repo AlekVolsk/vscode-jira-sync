@@ -1,0 +1,9 @@
+{
+    "extension.description": "Синхронизация локального контекста задач Jira",
+    "config.enabled": "Использовать Jira для папки; false отключает наследуемое подключение.",
+    "config.connectionId": "Идентификатор подключения. Управляется панелью Jira Sync.",
+    "config.serverUrl": "Адрес Jira (HTTPS). PAT хранится отдельно в SecretStorage.",
+    "config.workFolder": "Папка задач: абсолютный путь или путь относительно папки рабочей области.",
+    "config.language": "Язык Jira Sync. auto использует язык VS Code; если перевода нет, используется английский.",
+    "config.customTranslationsFile": "Абсолютный путь к JSON-файлу переводов в среде extension host (WSL: путь Linux). Использует ключи i18n/en.json и переопределяет jiraSync.language; отсутствующие ключи — на английском. Пусто: выбранный язык. После редактирования файла перезагрузите окно."
+}

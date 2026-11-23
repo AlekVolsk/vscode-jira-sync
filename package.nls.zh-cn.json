@@ -1,0 +1,9 @@
+{
+    "extension.description": "同步 Jira 事项的本地上下文",
+    "config.enabled": "对此文件夹使用 Jira；false 将禁用继承的连接。",
+    "config.connectionId": "连接标识。由 Jira Sync 面板管理。",
+    "config.serverUrl": "Jira 地址（HTTPS）。PAT 单独存储在 SecretStorage 中。",
+    "config.workFolder": "任务文件夹：可指定绝对路径，或相对于工作区文件夹的路径。",
+    "config.language": "Jira Sync 的语言。auto 跟随 VS Code 的语言；没有对应翻译时使用英语。",
+    "config.customTranslationsFile": "扩展宿主环境中 JSON 翻译文件的绝对路径（WSL：Linux 路径）。使用 i18n/en.json 中的键并覆盖 jiraSync.language；缺失键使用英语。留空：使用所选语言。编辑文件后请重新加载窗口。"
+}

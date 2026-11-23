@@ -1,0 +1,121 @@
+{
+    "name": "jira-sync",
+    "displayName": "Jira Sync",
+    "description": "%extension.description%",
+    "version": "1.0.0",
+    "publisher": "AlekVolsk",
+    "author": "AlekVolsk",
+    "license": "BSD-3-Clause",
+    "icon": "images/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/AlekVolsk/vscode-jira-sync.git"
+    },
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./out/extension.js",
+    "extensionKind": [
+        "workspace"
+    ],
+    "activationEvents": [
+        "onView:jiraSync.main"
+    ],
+    "scripts": {
+        "check": "tsc -p out/jsconfig.json",
+        "test": "node --test test/*.test.js",
+        "build": "npx --yes @vscode/vsce package --no-dependencies -o jira-sync.vsix"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "@types/vscode": "~1.75.0",
+        "typescript": "^5.0.0"
+    },
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": false
+        }
+    },
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "jiraSync",
+                    "title": "Jira Sync",
+                    "icon": "images/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "jiraSync": [
+                {
+                    "type": "webview",
+                    "id": "jiraSync.main",
+                    "name": "Jira Sync",
+                    "icon": "images/icon.svg"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Jira Sync",
+            "properties": {
+                "jiraSync.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "scope": "resource",
+                    "description": "%config.enabled%"
+                },
+                "jiraSync.connectionId": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "resource",
+                    "description": "%config.connectionId%"
+                },
+                "jiraSync.serverUrl": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "resource",
+                    "description": "%config.serverUrl%"
+                },
+                "jiraSync.workFolder": {
+                    "type": "string",
+                    "default": ".jira",
+                    "scope": "resource",
+                    "description": "%config.workFolder%"
+                },
+                "jiraSync.language": {
+                    "type": "string",
+                    "default": "auto",
+                    "enum": [
+                        "auto",
+                        "en",
+                        "cs",
+                        "de",
+                        "es",
+                        "fr",
+                        "it",
+                        "ja",
+                        "ko",
+                        "pl",
+                        "pt-br",
+                        "ru",
+                        "tr",
+                        "zh-cn",
+                        "zh-tw"
+                    ],
+                    "scope": "window",
+                    "description": "%config.language%"
+                },
+                "jiraSync.customTranslationsFile": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "window",
+                    "description": "%config.customTranslationsFile%"
+                }
+            }
+        }
+    }
+}

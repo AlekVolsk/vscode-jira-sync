@@ -1,0 +1,9 @@
+{
+    "extension.description": "Lokalen Kontext von Jira-Aufgaben synchronisieren",
+    "config.enabled": "Jira für diesen Ordner verwenden; false deaktiviert die geerbte Verbindung.",
+    "config.connectionId": "Verbindungskennung. Wird vom Jira-Sync-Panel verwaltet.",
+    "config.serverUrl": "Jira-Adresse (HTTPS). Der PAT wird separat in SecretStorage gespeichert.",
+    "config.workFolder": "Aufgabenordner: ein absoluter Pfad oder ein Pfad relativ zum Ordner des Arbeitsbereichs.",
+    "config.language": "Sprache von Jira Sync. auto folgt der VS-Code-Sprache; ohne Übersetzung wird Englisch verwendet.",
+    "config.customTranslationsFile": "Absoluter Pfad zu einer JSON-Übersetzungsdatei in der Erweiterungshost-Umgebung (WSL: Linux-Pfad). Verwendet Schlüssel aus i18n/en.json und überschreibt jiraSync.language; fehlende Schlüssel werden englisch angezeigt. Leer: gewählte Sprache. Nach Änderungen die Fensteransicht neu laden."
+}

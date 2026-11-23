@@ -1,0 +1,9 @@
+{
+    "extension.description": "Jira işlerinin yerel bağlamını eşitleme",
+    "config.enabled": "Bu klasör için Jira kullan; false devralınan bağlantıyı kapatır.",
+    "config.connectionId": "Bağlantı kimliği. Jira Sync panelinden yönetilir.",
+    "config.serverUrl": "Jira adresi (HTTPS). PAT, SecretStorage’da ayrı saklanır.",
+    "config.workFolder": "Görev klasörü: mutlak yol veya çalışma alanı klasörüne göreli yol.",
+    "config.language": "Jira Sync dili. auto, VS Code dilini izler; çeviri yoksa İngilizce kullanılır.",
+    "config.customTranslationsFile": "Uzantı ana bilgisayarı ortamında JSON çeviri dosyasının mutlak yolu (WSL: Linux yolu). i18n/en.json anahtarlarını kullanır ve jiraSync.language ayarını geçersiz kılar; eksik anahtarlar İngilizcedir. Boş: seçili dil. Dosyayı düzenledikten sonra pencereyi yeniden yükleyin."
+}

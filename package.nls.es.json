@@ -1,0 +1,9 @@
+{
+    "extension.description": "Sincronización del contexto local de incidencias de Jira",
+    "config.enabled": "Usar Jira para esta carpeta; false desactiva la conexión heredada.",
+    "config.connectionId": "Identificador de conexión. Gestionado por el panel Jira Sync.",
+    "config.serverUrl": "Dirección de Jira (HTTPS). El PAT se guarda por separado en SecretStorage.",
+    "config.workFolder": "Carpeta de incidencias: una ruta absoluta o una ruta relativa a la carpeta del área de trabajo.",
+    "config.language": "Idioma de Jira Sync. auto sigue el idioma de VS Code; se usa inglés si no hay traducción.",
+    "config.customTranslationsFile": "Ruta absoluta a un archivo JSON de traducciones en el entorno del host de extensiones (WSL: ruta Linux). Usa las claves de i18n/en.json y sustituye jiraSync.language; las claves ausentes se muestran en inglés. Vacío: idioma seleccionado. Recargue la ventana tras editar el archivo."
+}

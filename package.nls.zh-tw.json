@@ -1,0 +1,9 @@
+{
+    "extension.description": "同步 Jira 議題的本機內容",
+    "config.enabled": "對此資料夾使用 Jira；false 將停用繼承的連線。",
+    "config.connectionId": "連線識別碼。由 Jira Sync 面板管理。",
+    "config.serverUrl": "Jira 位址（HTTPS）。PAT 個別儲存在 SecretStorage 中。",
+    "config.workFolder": "議題資料夾：可指定絕對路徑，或相對於工作區資料夾的路徑。",
+    "config.language": "Jira Sync 的語言。auto 跟隨 VS Code 的語言；沒有對應翻譯時使用英語。",
+    "config.customTranslationsFile": "擴充功能主機環境中 JSON 翻譯檔案的絕對路徑（WSL：Linux 路徑）。使用 i18n/en.json 的索引鍵並覆寫 jiraSync.language；缺少的索引鍵使用英語。留空：使用所選語言。編輯檔案後請重新載入視窗。"
+}

@@ -1,0 +1,9 @@
+{
+    "extension.description": "Synchronize local Jira issue context",
+    "config.enabled": "Use Jira for this folder; false disables the inherited connection.",
+    "config.connectionId": "Connection identifier. Managed by the Jira Sync panel.",
+    "config.serverUrl": "Jira URL (HTTPS). The PAT is stored separately in SecretStorage.",
+    "config.workFolder": "Issue folder: an absolute path or a path relative to the workspace folder.",
+    "config.language": "Jira Sync language. auto follows the VS Code language; English is used if no translation is available.",
+    "config.customTranslationsFile": "Absolute path to a JSON translation file in the extension host environment (WSL: Linux path). Uses keys from i18n/en.json and overrides jiraSync.language; missing keys use English. Empty: use the selected language. Reload Window after editing the file."
+}

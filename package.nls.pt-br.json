@@ -1,0 +1,9 @@
+{
+    "extension.description": "Sincronização do contexto local de tarefas do Jira",
+    "config.enabled": "Usar Jira nesta pasta; false desativa a conexão herdada.",
+    "config.connectionId": "Identificador da conexão. Gerenciado pelo painel Jira Sync.",
+    "config.serverUrl": "Endereço do Jira (HTTPS). O PAT é armazenado separadamente no SecretStorage.",
+    "config.workFolder": "Pasta de tarefas: caminho absoluto ou relativo à pasta do espaço de trabalho.",
+    "config.language": "Idioma do Jira Sync. auto segue o idioma do VS Code; sem tradução disponível, usa inglês.",
+    "config.customTranslationsFile": "Caminho absoluto para um arquivo JSON de tradução no ambiente do host de extensões (WSL: caminho Linux). Usa as chaves de i18n/en.json e substitui jiraSync.language; chaves ausentes usam inglês. Vazio: idioma selecionado. Recarregue a janela após editar o arquivo."
+}

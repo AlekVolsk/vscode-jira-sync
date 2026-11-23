@@ -1,0 +1,11 @@
+.vscodeignore
+**/*.map
+images/icon-*.svg
+images/icon-128.png
+.claude/**
+CLAUDE.md
+test/**
+node_modules/**
+**/jsconfig.json
+package-lock.json
+**/*.d.ts
