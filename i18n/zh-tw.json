@@ -134,5 +134,16 @@
     "workspace.folder": "工作區資料夾",
     "workspace.folders": "工作區資料夾",
     "workspace.heading": "工作區",
-    "workspace.openFolder": "開啟工作區資料夾"
+    "workspace.openFolder": "開啟工作區資料夾",
+    "actions.fileManagerLeft": "在檔案管理員左側面板中顯示",
+    "actions.fileManagerRight": "在檔案管理員右側面板中顯示",
+    "errors.fileManagerUnavailable": "檔案管理員無法使用。",
+    "errors.fileManagerFolder": "議題資料夾不是目錄。",
+    "status.fileManagerLeft": "已在檔案管理員左側面板中開啟議題 {0} 的資料夾。",
+    "status.fileManagerRight": "已在檔案管理員右側面板中開啟議題 {0} 的資料夾。",
+    "actions.deleteIssue": "刪除",
+    "confirm.deleteIssue": "將刪除議題 {0} 的資料夾：{1}\n檔案數：{2}。是否確認此無法復原的操作？",
+    "status.issueDeleted": "已刪除議題 {0} 的資料夾；檔案數：{1}。",
+    "actions.cancel": "取消",
+    "actions.openTasks": "開啟"
 }

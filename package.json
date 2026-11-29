@@ -2,7 +2,7 @@
     "name": "jira-sync",
     "displayName": "Jira Sync",
     "description": "%extension.description%",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "publisher": "AlekVolsk",
     "author": "AlekVolsk",
     "license": "BSD-3-Clause",
@@ -114,6 +114,28 @@
                     "default": "",
                     "scope": "window",
                     "description": "%config.customTranslationsFile%"
+                },
+                "jiraSync.issueClickAction": {
+                    "type": "string",
+                    "enum": [
+                        "task",
+                        "folder",
+                        "none"
+                    ],
+                    "default": "task",
+                    "scope": "resource",
+                    "description": "%config.issueClickAction%",
+                    "enumDescriptions": [
+                        "%config.issueClickAction.task%",
+                        "%config.issueClickAction.folder%",
+                        "%config.issueClickAction.none%"
+                    ]
+                },
+                "jiraSync.formatOnDownload": {
+                    "type": "boolean",
+                    "default": false,
+                    "scope": "resource",
+                    "description": "%config.formatOnDownload%"
                 }
             }
         }

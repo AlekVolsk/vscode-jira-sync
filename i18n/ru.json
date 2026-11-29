@@ -134,5 +134,16 @@
     "workspace.folder": "Папка рабочей области",
     "workspace.folders": "Папки рабочей области",
     "workspace.heading": "Рабочая область",
-    "workspace.openFolder": "Откройте папку рабочей области"
+    "workspace.openFolder": "Откройте папку рабочей области",
+    "actions.fileManagerLeft": "Показать в левой панели файлового менеджера",
+    "actions.fileManagerRight": "Показать в правой панели файлового менеджера",
+    "errors.fileManagerUnavailable": "Файловый менеджер недоступен.",
+    "errors.fileManagerFolder": "Папка задачи не является каталогом.",
+    "status.fileManagerLeft": "Папка задачи {0} открыта в левой панели файлового менеджера.",
+    "status.fileManagerRight": "Папка задачи {0} открыта в правой панели файлового менеджера.",
+    "actions.deleteIssue": "Удалить",
+    "confirm.deleteIssue": "Папка задачи {0} будет удалена: {1}\nФайлов: {2}. Подтверждаете это необратимое действие?",
+    "status.issueDeleted": "Папка задачи {0} удалена; файлов: {1}.",
+    "actions.cancel": "Отмена",
+    "actions.openTasks": "Открыть"
 }

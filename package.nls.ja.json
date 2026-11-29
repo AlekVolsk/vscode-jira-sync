@@ -5,5 +5,10 @@
     "config.serverUrl": "Jira の URL（HTTPS）。PAT は SecretStorage に別途保存します。",
     "config.workFolder": "課題フォルダー。絶対パス、またはワークスペースフォルダーを基準とする相対パスを指定できます。",
     "config.language": "Jira Sync の言語。auto は VS Code の言語に従います。翻訳がない場合は英語を使用します。",
-    "config.customTranslationsFile": "拡張機能ホスト環境にある JSON 翻訳ファイルの絶対パス（WSL：Linux パス）。i18n/en.json のキーを使用し、jiraSync.language を上書きします。不足するキーは英語になります。空欄：選択した言語を使用。ファイル編集後はウィンドウを再読み込みしてください。"
+    "config.customTranslationsFile": "拡張機能ホスト環境にある JSON 翻訳ファイルの絶対パス（WSL：Linux パス）。i18n/en.json のキーを使用し、jiraSync.language を上書きします。不足するキーは英語になります。空欄：選択した言語を使用。ファイル編集後はウィンドウを再読み込みしてください。",
+    "config.issueClickAction": "一覧の課題をクリックしたときの動作。",
+    "config.issueClickAction.task": "エディターで task.jira を開きます。",
+    "config.issueClickAction.folder": "VS Code のエクスプローラーで課題フォルダーを表示します。",
+    "config.issueClickAction.none": "何もしません。",
+    "config.formatOnDownload": "ファイル取得時に自動整形する（Jira ファイルのフォーマッターが有効な場合）。"
 }

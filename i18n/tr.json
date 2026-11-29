@@ -134,5 +134,16 @@
     "workspace.folder": "Çalışma alanı klasörü",
     "workspace.folders": "Çalışma alanı klasörleri",
     "workspace.heading": "Çalışma alanı",
-    "workspace.openFolder": "Çalışma alanı klasörü açın"
+    "workspace.openFolder": "Çalışma alanı klasörü açın",
+    "actions.fileManagerLeft": "Dosya yöneticisinin sol panelinde göster",
+    "actions.fileManagerRight": "Dosya yöneticisinin sağ panelinde göster",
+    "errors.fileManagerUnavailable": "Dosya yöneticisi kullanılamıyor.",
+    "errors.fileManagerFolder": "İş klasörü bir dizin değil.",
+    "status.fileManagerLeft": "{0} işinin klasörü dosya yöneticisinin sol panelinde açıldı.",
+    "status.fileManagerRight": "{0} işinin klasörü dosya yöneticisinin sağ panelinde açıldı.",
+    "actions.deleteIssue": "Sil",
+    "confirm.deleteIssue": "{0} işinin klasörü silinecek: {1}\nDosya sayısı: {2}. Bu geri alınamaz işlemi onaylıyor musunuz?",
+    "status.issueDeleted": "{0} işinin klasörü silindi; dosya sayısı: {1}.",
+    "actions.cancel": "İptal",
+    "actions.openTasks": "Aç"
 }

@@ -65,6 +65,17 @@ button:disabled { opacity: 0.5; cursor: default; }
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
+.issue h3 a,
+.issue h3 a:visited {
+    color: var(--vscode-foreground);
+    text-decoration: none;
+    cursor: pointer;
+}
+.issue h3 a:hover,
+.issue h3 a:focus-visible {
+    color: var(--vscode-foreground);
+    text-decoration: underline;
+}
 .issue-menu { position: relative; flex: 0 0 28px; margin: 0; }
 .issue-menu > summary {
     list-style: none;

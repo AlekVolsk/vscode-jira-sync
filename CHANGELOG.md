@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-11-29
+
+- Open the configured issues folder in the built-in Explorer using the button beside Import; local search and refresh occupy a separate row.
+- Click an issue title to open its description, reveal its folder in the Explorer, or do nothing, according to the per-folder setting. Opening the description is the default.
+- Optional automatic formatting of downloaded descriptions and comments using the VS Code formatting provider without opening editor tabs; disabled by default. Unsaved documents and files changed during formatting are left untouched.
+- Output logs include operation starts and finishes, individual import results, and issue keys for downloaded file formatting.
+- Keep operation results in the Jira Sync output channel instead of displaying a persistent status message in the sidebar; errors also appear as editor notifications.
+- Integrate with File Manager (`alekvolsk.file-manager`) to open issue folders in its left or right pane.
+- Delete an entire local issue folder after irreversible-action confirmation showing its path and recursive file count.
+- Discover local issue folders containing task.jira regardless of their names; automatically reveal Output on operation errors with the issue name and failure reason.
+
 ## 1.0.0 — 2026-11-23
 
 - Connect to Jira using personal access tokens, with shared workspace settings and per-folder overrides.

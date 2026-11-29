@@ -5,5 +5,10 @@
     "config.serverUrl": "Indirizzo Jira (HTTPS). Il PAT è conservato separatamente in SecretStorage.",
     "config.workFolder": "Cartella dei ticket: percorso assoluto o relativo alla cartella dell’area di lavoro.",
     "config.language": "Lingua di Jira Sync. auto segue la lingua di VS Code; senza traduzione viene usato l’inglese.",
-    "config.customTranslationsFile": "Percorso assoluto di un file JSON di traduzione nell’ambiente dell’host delle estensioni (WSL: percorso Linux). Usa le chiavi di i18n/en.json e sostituisce jiraSync.language; le chiavi mancanti sono in inglese. Vuoto: lingua selezionata. Ricarica la finestra dopo aver modificato il file."
+    "config.customTranslationsFile": "Percorso assoluto di un file JSON di traduzione nell’ambiente dell’host delle estensioni (WSL: percorso Linux). Usa le chiavi di i18n/en.json e sostituisce jiraSync.language; le chiavi mancanti sono in inglese. Vuoto: lingua selezionata. Ricarica la finestra dopo aver modificato il file.",
+    "config.issueClickAction": "Azione al clic su un ticket nell’elenco.",
+    "config.issueClickAction.task": "Aprire task.jira nell’editor.",
+    "config.issueClickAction.folder": "Mostrare la cartella del ticket in Esplora risorse di VS Code.",
+    "config.issueClickAction.none": "Non eseguire alcuna azione.",
+    "config.formatOnDownload": "Applicare la formattazione automatica ai file scaricati (se è attivo un formatter per i file Jira)."
 }

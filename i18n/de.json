@@ -134,5 +134,16 @@
     "workspace.folder": "Workspace-Ordner",
     "workspace.folders": "Workspace-Ordner",
     "workspace.heading": "Workspace",
-    "workspace.openFolder": "Workspace-Ordner öffnen"
+    "workspace.openFolder": "Workspace-Ordner öffnen",
+    "actions.fileManagerLeft": "Im linken Dateimanager-Bereich anzeigen",
+    "actions.fileManagerRight": "Im rechten Dateimanager-Bereich anzeigen",
+    "errors.fileManagerUnavailable": "Der Dateimanager ist nicht verfügbar.",
+    "errors.fileManagerFolder": "Der Vorgangsordner ist kein Verzeichnis.",
+    "status.fileManagerLeft": "Vorgangsordner {0} im linken Bereich des Dateimanagers geöffnet.",
+    "status.fileManagerRight": "Vorgangsordner {0} im rechten Bereich des Dateimanagers geöffnet.",
+    "actions.deleteIssue": "Löschen",
+    "confirm.deleteIssue": "Der Ordner für Vorgang {0} wird gelöscht: {1}\nDateien: {2}. Bestätigen Sie diese unwiderrufliche Aktion?",
+    "status.issueDeleted": "Ordner für Vorgang {0} gelöscht; Dateien: {1}.",
+    "actions.cancel": "Abbrechen",
+    "actions.openTasks": "Öffnen"
 }

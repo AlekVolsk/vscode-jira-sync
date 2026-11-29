@@ -134,5 +134,16 @@
     "workspace.folder": "Folder obszaru roboczego",
     "workspace.folders": "Foldery obszaru roboczego",
     "workspace.heading": "Obszar roboczy",
-    "workspace.openFolder": "Otwórz folder obszaru roboczego"
+    "workspace.openFolder": "Otwórz folder obszaru roboczego",
+    "actions.fileManagerLeft": "Pokaż w lewym panelu menedżera plików",
+    "actions.fileManagerRight": "Pokaż w prawym panelu menedżera plików",
+    "errors.fileManagerUnavailable": "Menedżer plików jest niedostępny.",
+    "errors.fileManagerFolder": "Folder zadania nie jest katalogiem.",
+    "status.fileManagerLeft": "Otwarto folder zadania {0} w lewym panelu menedżera plików.",
+    "status.fileManagerRight": "Otwarto folder zadania {0} w prawym panelu menedżera plików.",
+    "actions.deleteIssue": "Usuń",
+    "confirm.deleteIssue": "Folder zadania {0} zostanie usunięty: {1}\nPlików: {2}. Czy potwierdzasz tę nieodwracalną operację?",
+    "status.issueDeleted": "Usunięto folder zadania {0}; plików: {1}.",
+    "actions.cancel": "Anuluj",
+    "actions.openTasks": "Otwórz"
 }

@@ -45,7 +45,7 @@ class JiraService {
         /** @type {IssueEntry[]} */
         const result = [];
         for (const folder of folders) {
-            if (!folder.isDirectory() || !/^[A-Z][A-Z0-9_]*-[1-9][0-9]*$/.test(folder.name)) { continue; }
+            if (!folder.isDirectory()) { continue; }
             const directory = path.join(this.store.root, folder.name);
             await this.store.safe(directory);
             let text;
@@ -54,7 +54,8 @@ class JiraService {
                 text = await fs.readFile(path.join(directory, 'task.jira'), 'utf8');
             } catch { continue; }
             const heading = text.split(/\r?\n/, 1)[0];
-            const summary = heading.replace(/^h1\.\s*/, '').replace(new RegExp(`^${folder.name}\\s*`), '');
+            const title = heading.replace(/^h1\.\s*/, '');
+            const summary = title.startsWith(folder.name) ? title.slice(folder.name.length).trimStart() : title;
             result.push(metadata[folder.name] || {
                 key: folder.name, summary: summary || folder.name, directory, syncedAt: '',
                 links: [], description: text, attachments: [], managed: [],

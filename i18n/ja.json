@@ -134,5 +134,16 @@
     "workspace.folder": "ワークスペースのフォルダー",
     "workspace.folders": "ワークスペースのフォルダー",
     "workspace.heading": "ワークスペース",
-    "workspace.openFolder": "ワークスペースフォルダーを開く"
+    "workspace.openFolder": "ワークスペースフォルダーを開く",
+    "actions.fileManagerLeft": "ファイルマネージャーの左パネルで表示",
+    "actions.fileManagerRight": "ファイルマネージャーの右パネルで表示",
+    "errors.fileManagerUnavailable": "ファイルマネージャーを利用できません。",
+    "errors.fileManagerFolder": "課題フォルダーがディレクトリではありません。",
+    "status.fileManagerLeft": "課題 {0} のフォルダーをファイルマネージャーの左パネルで開きました。",
+    "status.fileManagerRight": "課題 {0} のフォルダーをファイルマネージャーの右パネルで開きました。",
+    "actions.deleteIssue": "削除",
+    "confirm.deleteIssue": "課題 {0} のフォルダーを削除します: {1}\nファイル数: {2}。この操作は元に戻せません。続行しますか？",
+    "status.issueDeleted": "課題 {0} のフォルダーを削除しました。ファイル数: {1}。",
+    "actions.cancel": "キャンセル",
+    "actions.openTasks": "開く"
 }

@@ -134,5 +134,16 @@
     "workspace.folder": "Pasta do espaço de trabalho",
     "workspace.folders": "Pastas do espaço de trabalho",
     "workspace.heading": "Espaço de trabalho",
-    "workspace.openFolder": "Abra uma pasta do espaço de trabalho"
+    "workspace.openFolder": "Abra uma pasta do espaço de trabalho",
+    "actions.fileManagerLeft": "Mostrar no painel esquerdo do gerenciador de arquivos",
+    "actions.fileManagerRight": "Mostrar no painel direito do gerenciador de arquivos",
+    "errors.fileManagerUnavailable": "O gerenciador de arquivos não está disponível.",
+    "errors.fileManagerFolder": "A pasta da tarefa não é um diretório.",
+    "status.fileManagerLeft": "Pasta da tarefa {0} aberta no painel esquerdo do gerenciador de arquivos.",
+    "status.fileManagerRight": "Pasta da tarefa {0} aberta no painel direito do gerenciador de arquivos.",
+    "actions.deleteIssue": "Excluir",
+    "confirm.deleteIssue": "A pasta da tarefa {0} será excluída: {1}\nArquivos: {2}. Confirma esta ação irreversível?",
+    "status.issueDeleted": "Pasta da tarefa {0} excluída; arquivos: {1}.",
+    "actions.cancel": "Cancelar",
+    "actions.openTasks": "Abrir"
 }

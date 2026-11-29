@@ -5,5 +5,10 @@
     "config.serverUrl": "Adres Jira (HTTPS). PAT jest przechowywany osobno w SecretStorage.",
     "config.workFolder": "Folder zgłoszeń: ścieżka bezwzględna lub ścieżka względna wobec folderu obszaru roboczego.",
     "config.language": "Język Jira Sync. auto używa języka VS Code; przy braku tłumaczenia używany jest angielski.",
-    "config.customTranslationsFile": "Bezwzględna ścieżka do pliku JSON z tłumaczeniami w środowisku hosta rozszerzeń (WSL: ścieżka Linux). Używa kluczy i18n/en.json i zastępuje jiraSync.language; brakujące klucze są po angielsku. Puste: wybrany język. Po edycji pliku przeładuj okno."
+    "config.customTranslationsFile": "Bezwzględna ścieżka do pliku JSON z tłumaczeniami w środowisku hosta rozszerzeń (WSL: ścieżka Linux). Używa kluczy i18n/en.json i zastępuje jiraSync.language; brakujące klucze są po angielsku. Puste: wybrany język. Po edycji pliku przeładuj okno.",
+    "config.issueClickAction": "Działanie po kliknięciu zgłoszenia na liście.",
+    "config.issueClickAction.task": "Otwórz task.jira w edytorze.",
+    "config.issueClickAction.folder": "Pokaż folder zgłoszenia w Eksploratorze VS Code.",
+    "config.issueClickAction.none": "Nie rób nic.",
+    "config.formatOnDownload": "Automatycznie formatować pobrane pliki (jeśli aktywny jest formater plików Jira)."
 }

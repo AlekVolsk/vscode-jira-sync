@@ -134,5 +134,16 @@
     "workspace.folder": "Složka pracovního prostoru",
     "workspace.folders": "Složky pracovního prostoru",
     "workspace.heading": "Pracovní prostor",
-    "workspace.openFolder": "Otevřete složku pracovního prostoru"
+    "workspace.openFolder": "Otevřete složku pracovního prostoru",
+    "actions.fileManagerLeft": "Zobrazit v levém panelu správce souborů",
+    "actions.fileManagerRight": "Zobrazit v pravém panelu správce souborů",
+    "errors.fileManagerUnavailable": "Správce souborů není dostupný.",
+    "errors.fileManagerFolder": "Složka úkolu není adresář.",
+    "status.fileManagerLeft": "Složka úkolu {0} otevřena v levém panelu správce souborů.",
+    "status.fileManagerRight": "Složka úkolu {0} otevřena v pravém panelu správce souborů.",
+    "actions.deleteIssue": "Odstranit",
+    "confirm.deleteIssue": "Složka úkolu {0} bude odstraněna: {1}\nSouborů: {2}. Potvrzujete tuto nevratnou akci?",
+    "status.issueDeleted": "Složka úkolu {0} odstraněna; souborů: {1}.",
+    "actions.cancel": "Zrušit",
+    "actions.openTasks": "Otevřít"
 }

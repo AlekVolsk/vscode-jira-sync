@@ -134,5 +134,16 @@
     "workspace.folder": "Cartella dell’area di lavoro",
     "workspace.folders": "Cartelle dell’area di lavoro",
     "workspace.heading": "Area di lavoro",
-    "workspace.openFolder": "Apri una cartella dell’area di lavoro"
+    "workspace.openFolder": "Apri una cartella dell’area di lavoro",
+    "actions.fileManagerLeft": "Mostra nel pannello sinistro del gestore file",
+    "actions.fileManagerRight": "Mostra nel pannello destro del gestore file",
+    "errors.fileManagerUnavailable": "Il gestore file non è disponibile.",
+    "errors.fileManagerFolder": "La cartella della segnalazione non è una directory.",
+    "status.fileManagerLeft": "Cartella della segnalazione {0} aperta nel pannello sinistro del gestore file.",
+    "status.fileManagerRight": "Cartella della segnalazione {0} aperta nel pannello destro del gestore file.",
+    "actions.deleteIssue": "Elimina",
+    "confirm.deleteIssue": "La cartella della segnalazione {0} verrà eliminata: {1}\nFile: {2}. Confermi questa azione irreversibile?",
+    "status.issueDeleted": "Cartella della segnalazione {0} eliminata; file: {1}.",
+    "actions.cancel": "Annulla",
+    "actions.openTasks": "Apri"
 }

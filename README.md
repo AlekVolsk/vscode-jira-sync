@@ -4,6 +4,8 @@ Keep the Jira issues you work on beside your code. Download descriptions, commen
 
 Your downloaded issues remain ordinary files. You can read them offline, share them with other local tools, or keep notes alongside them. Jira Sync does not replace Jira's boards or workflows; it brings the information needed for your current work into the editor.
 
+> This extension was created and is maintained with the help of AI tools.
+
 ## Installation
 
 Download `jira-sync.vsix` from the project's GitHub releases. In VS Code, run **Extensions: Install from VSIX…** from the Command Palette and select the file.
@@ -17,6 +19,10 @@ code --install-extension jira-sync.vsix --force
 Reload the window if prompted. When working in WSL or over a remote connection, install the extension in that environment.
 
 For a rendered preview and formatting of downloaded Jira markup, install **Jira Markup Preview** separately. Jira Sync also works without it: the downloaded files can be opened as text.
+
+## Integrations
+
+- **File Manager** (`alekvolsk.file-manager`): adds issue menu actions to open the issue folder in its left or right pane. Install and enable it in the current environment, then reload the window.
 
 ## Connect your project
 
@@ -39,11 +45,13 @@ Select **Import issues**, enter one or more keys separated by spaces or commas, 
 N-12345 N-12346
 ```
 
-Jira Sync downloads each issue's description, comments, and attachments into its own folder. Existing folders named after issue keys and containing `task.jira` also appear in the list — they do not need to be imported again just to read them.
+Jira Sync downloads each issue's description, comments, and attachments into its own folder. Any existing subfolder containing `task.jira` also appears, regardless of its name. Synchronization and publication require a valid Jira issue key. **Open**, beside **Import issues**, reveals the configured issues folder in the built-in Explorer.
 
 The list shows each issue's key and summary. Hover over a truncated summary to read it in full. Use the arrow beside **Issues** to switch alphabetical sort direction; descending is the default.
 
 ## Work with an issue
+
+Click an issue's key or summary to open `task.jira`. The **Jira Sync: Issue Click Action** setting (`jiraSync.issueClickAction`) can instead reveal the issue folder in the VS Code Explorer (`folder`) or disable the link (`none`). The default is `task`. You can override this setting for each workspace folder; the **⋮** menu remains available in every mode.
 
 Open the **⋮** menu beside an issue to choose an action:
 
@@ -56,12 +64,15 @@ Open the **⋮** menu beside an issue to choose an action:
 | **In Jira** | Opens the issue in your browser. |
 | **Related** | Lets you select linked issues to import. Links become available after importing or synchronizing the issue. |
 | **Comment** | Starts a new comment draft for publication to Jira. |
+| **Delete** | Permanently deletes the entire local folder after confirmation showing its path and file count. Unsaved documents inside it block deletion; the Jira issue is untouched. |
 
 Use **Local search** to find text in downloaded descriptions, comments, and issue metadata. Reading files and searching downloaded content do not require a live connection to Jira. Search shows up to 200 matches; narrow the query if you reach the limit.
 
 The **↻** button refreshes the local list only. It does not download updates from Jira.
 
 ## Keep context up to date
+
+Enable **Jira Sync: Format On Download** (`jiraSync.formatOnDownload`) to format and save downloaded `task.jira` and `comments.jira` using an available Jira formatter, without opening tabs. Disabled by default; outgoing comments are not formatted. Unsaved or concurrently changed documents are left untouched.
 
 Synchronization runs only when you request it. Use **Synchronize** when you want the latest information from Jira.
 
@@ -85,7 +96,7 @@ If some files were uploaded but the comment failed, or the result could not be c
 
 The interface follows your VS Code display language. You can choose another language through the **Jira Sync: Language** setting. Fourteen languages are included; downloaded issue text stays in its original language.
 
-If an operation fails, the extension shows a VS Code notification and keeps the error in the panel. Choose **Open diagnostics** for details. A failed connection does not remove your downloaded files.
+Operation results are recorded in **Output → Jira Sync**, not in the sidebar. On operation errors, Output opens automatically with the issue name and failure reason, and a VS Code notification appears. A failed connection does not remove downloaded files.
 
 - **Access rejected:** check or replace your personal access token in **Project settings**.
 - **Access forbidden:** check whether your Jira account has permission to read the issue or perform the requested action.

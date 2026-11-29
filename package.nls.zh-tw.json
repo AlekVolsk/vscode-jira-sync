@@ -5,5 +5,10 @@
     "config.serverUrl": "Jira 位址（HTTPS）。PAT 個別儲存在 SecretStorage 中。",
     "config.workFolder": "議題資料夾：可指定絕對路徑，或相對於工作區資料夾的路徑。",
     "config.language": "Jira Sync 的語言。auto 跟隨 VS Code 的語言；沒有對應翻譯時使用英語。",
-    "config.customTranslationsFile": "擴充功能主機環境中 JSON 翻譯檔案的絕對路徑（WSL：Linux 路徑）。使用 i18n/en.json 的索引鍵並覆寫 jiraSync.language；缺少的索引鍵使用英語。留空：使用所選語言。編輯檔案後請重新載入視窗。"
+    "config.customTranslationsFile": "擴充功能主機環境中 JSON 翻譯檔案的絕對路徑（WSL：Linux 路徑）。使用 i18n/en.json 的索引鍵並覆寫 jiraSync.language；缺少的索引鍵使用英語。留空：使用所選語言。編輯檔案後請重新載入視窗。",
+    "config.issueClickAction": "按一下清單中的議題時執行的動作。",
+    "config.issueClickAction.task": "在編輯器中開啟 task.jira。",
+    "config.issueClickAction.folder": "在 VS Code 檔案總管中顯示議題資料夾。",
+    "config.issueClickAction.none": "不執行任何動作。",
+    "config.formatOnDownload": "下載檔案時自動格式化（如果 Jira 檔案格式化工具已啟用）。"
 }

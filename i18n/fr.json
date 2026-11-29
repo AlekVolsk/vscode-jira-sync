@@ -134,5 +134,16 @@
     "workspace.folder": "Dossier de l’espace de travail",
     "workspace.folders": "Dossiers de l’espace de travail",
     "workspace.heading": "Espace de travail",
-    "workspace.openFolder": "Ouvrez un dossier de l’espace de travail"
+    "workspace.openFolder": "Ouvrez un dossier de l’espace de travail",
+    "actions.fileManagerLeft": "Afficher dans le volet gauche du gestionnaire de fichiers",
+    "actions.fileManagerRight": "Afficher dans le volet droit du gestionnaire de fichiers",
+    "errors.fileManagerUnavailable": "Le gestionnaire de fichiers est indisponible.",
+    "errors.fileManagerFolder": "Le dossier du ticket n’est pas un répertoire.",
+    "status.fileManagerLeft": "Dossier du ticket {0} ouvert dans le volet gauche du gestionnaire de fichiers.",
+    "status.fileManagerRight": "Dossier du ticket {0} ouvert dans le volet droit du gestionnaire de fichiers.",
+    "actions.deleteIssue": "Supprimer",
+    "confirm.deleteIssue": "Le dossier du ticket {0} sera supprimé : {1}\nFichiers : {2}. Confirmez-vous cette action irréversible ?",
+    "status.issueDeleted": "Dossier du ticket {0} supprimé ; fichiers : {1}.",
+    "actions.cancel": "Annuler",
+    "actions.openTasks": "Ouvrir"
 }

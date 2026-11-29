@@ -5,5 +5,10 @@
     "config.serverUrl": "Dirección de Jira (HTTPS). El PAT se guarda por separado en SecretStorage.",
     "config.workFolder": "Carpeta de incidencias: una ruta absoluta o una ruta relativa a la carpeta del área de trabajo.",
     "config.language": "Idioma de Jira Sync. auto sigue el idioma de VS Code; se usa inglés si no hay traducción.",
-    "config.customTranslationsFile": "Ruta absoluta a un archivo JSON de traducciones en el entorno del host de extensiones (WSL: ruta Linux). Usa las claves de i18n/en.json y sustituye jiraSync.language; las claves ausentes se muestran en inglés. Vacío: idioma seleccionado. Recargue la ventana tras editar el archivo."
+    "config.customTranslationsFile": "Ruta absoluta a un archivo JSON de traducciones en el entorno del host de extensiones (WSL: ruta Linux). Usa las claves de i18n/en.json y sustituye jiraSync.language; las claves ausentes se muestran en inglés. Vacío: idioma seleccionado. Recargue la ventana tras editar el archivo.",
+    "config.issueClickAction": "Acción al hacer clic en una incidencia de la lista.",
+    "config.issueClickAction.task": "Abrir task.jira en el editor.",
+    "config.issueClickAction.folder": "Mostrar la carpeta de la incidencia en el Explorador de VS Code.",
+    "config.issueClickAction.none": "No hacer nada.",
+    "config.formatOnDownload": "Aplicar formato automático al descargar archivos (si hay un formateador de archivos Jira activo)."
 }

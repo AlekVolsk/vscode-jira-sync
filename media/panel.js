@@ -100,8 +100,6 @@ window.addEventListener('message', ({ data }) => {
     byId('workFolder').value = data.workFolder;
     byId('enabled').checked = data.enabled;
     byId('tokenState').textContent = data.hasToken ? t("settings.tokenSaved") : t("settings.tokenMissing");
-    byId('status').textContent = data.status;
-    byId('status').className = data.error ? 'error' : '';
     for (const button of document.querySelectorAll('button')) button.disabled = busy || !data.folder;
     byId('folders').disabled = busy;
     byId('scope').disabled = busy;
@@ -123,7 +121,18 @@ window.addEventListener('message', ({ data }) => {
         const title = document.createElement('h3');
         const key = document.createElement('strong');
         key.textContent = issue.key;
-        title.append(key, document.createTextNode(` ${issue.summary}`));
+        if (data.issueClickAction === 'task' || data.issueClickAction === 'folder') {
+            const link = document.createElement('a');
+            link.href = '#';
+            link.append(key, document.createTextNode(` ${issue.summary}`));
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                if (!busy) send(data.issueClickAction === 'folder' ? 'files' : 'task', { key: issue.key });
+            });
+            title.append(link);
+        } else {
+            title.append(key, document.createTextNode(` ${issue.summary}`));
+        }
         title.title = `${issue.key} ${issue.summary}`;
         row.append(title);
         const menu = document.createElement('details');
@@ -151,6 +160,13 @@ window.addEventListener('message', ({ data }) => {
             }
             addButton(actions, text, command, issue.key);
         }
+        if (data.fileManagerAvailable) {
+            actions.append(document.createElement('hr'));
+            addButton(actions, t('actions.fileManagerLeft'), 'fileManagerLeft', issue.key);
+            addButton(actions, t('actions.fileManagerRight'), 'fileManagerRight', issue.key);
+        }
+        actions.append(document.createElement('hr'));
+        addButton(actions, t('actions.deleteIssue'), 'delete', issue.key);
         menu.append(actions);
         row.append(menu);
         byId('issues').append(row);

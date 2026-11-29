@@ -5,5 +5,10 @@
     "config.serverUrl": "Jira-Adresse (HTTPS). Der PAT wird separat in SecretStorage gespeichert.",
     "config.workFolder": "Aufgabenordner: ein absoluter Pfad oder ein Pfad relativ zum Ordner des Arbeitsbereichs.",
     "config.language": "Sprache von Jira Sync. auto folgt der VS-Code-Sprache; ohne Übersetzung wird Englisch verwendet.",
-    "config.customTranslationsFile": "Absoluter Pfad zu einer JSON-Übersetzungsdatei in der Erweiterungshost-Umgebung (WSL: Linux-Pfad). Verwendet Schlüssel aus i18n/en.json und überschreibt jiraSync.language; fehlende Schlüssel werden englisch angezeigt. Leer: gewählte Sprache. Nach Änderungen die Fensteransicht neu laden."
+    "config.customTranslationsFile": "Absoluter Pfad zu einer JSON-Übersetzungsdatei in der Erweiterungshost-Umgebung (WSL: Linux-Pfad). Verwendet Schlüssel aus i18n/en.json und überschreibt jiraSync.language; fehlende Schlüssel werden englisch angezeigt. Leer: gewählte Sprache. Nach Änderungen die Fensteransicht neu laden.",
+    "config.issueClickAction": "Aktion beim Anklicken einer Aufgabe in der Liste.",
+    "config.issueClickAction.task": "task.jira im Editor öffnen.",
+    "config.issueClickAction.folder": "Aufgabenordner im Explorer von VS Code anzeigen.",
+    "config.issueClickAction.none": "Keine Aktion.",
+    "config.formatOnDownload": "Heruntergeladene Dateien automatisch formatieren (wenn ein Formatierer für Jira-Dateien aktiv ist)."
 }

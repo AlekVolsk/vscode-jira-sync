@@ -134,5 +134,16 @@
     "workspace.folder": "工作区文件夹",
     "workspace.folders": "工作区文件夹",
     "workspace.heading": "工作区",
-    "workspace.openFolder": "打开工作区文件夹"
+    "workspace.openFolder": "打开工作区文件夹",
+    "actions.fileManagerLeft": "在文件管理器左侧面板中显示",
+    "actions.fileManagerRight": "在文件管理器右侧面板中显示",
+    "errors.fileManagerUnavailable": "文件管理器不可用。",
+    "errors.fileManagerFolder": "问题文件夹不是目录。",
+    "status.fileManagerLeft": "已在文件管理器左侧面板中打开问题 {0} 的文件夹。",
+    "status.fileManagerRight": "已在文件管理器右侧面板中打开问题 {0} 的文件夹。",
+    "actions.deleteIssue": "删除",
+    "confirm.deleteIssue": "将删除问题 {0} 的文件夹：{1}\n文件数：{2}。是否确认此不可逆操作？",
+    "status.issueDeleted": "已删除问题 {0} 的文件夹；文件数：{1}。",
+    "actions.cancel": "取消",
+    "actions.openTasks": "打开"
 }

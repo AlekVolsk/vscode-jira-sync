@@ -134,5 +134,16 @@
     "workspace.folder": "Workspace folder",
     "workspace.folders": "Workspace folders",
     "workspace.heading": "Workspace",
-    "workspace.openFolder": "Open a workspace folder"
+    "workspace.openFolder": "Open a workspace folder",
+    "actions.fileManagerLeft": "Show in Left File Manager Pane",
+    "actions.fileManagerRight": "Show in Right File Manager Pane",
+    "errors.fileManagerUnavailable": "File Manager is not available.",
+    "errors.fileManagerFolder": "The issue folder is not a directory.",
+    "status.fileManagerLeft": "Opened issue folder {0} in the left File Manager pane.",
+    "status.fileManagerRight": "Opened issue folder {0} in the right File Manager pane.",
+    "actions.deleteIssue": "Delete",
+    "confirm.deleteIssue": "The folder for issue {0} will be deleted: {1}\nFiles: {2}. Do you confirm this irreversible action?",
+    "status.issueDeleted": "Deleted folder for issue {0}; files: {1}.",
+    "actions.cancel": "Cancel",
+    "actions.openTasks": "Open"
 }

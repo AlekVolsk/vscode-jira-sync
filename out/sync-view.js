@@ -8,6 +8,8 @@ const { normalizeServerUrl, secretKey, parseCredentials } = require('./connectio
 const { folderSettings, folderPaths } = require('./workspace-context');
 const { panelHtml } = require('./panel-html');
 const { JiraClient } = require('./jira-client');
+const { DownloadFormat } = require('./download-format');
+const { Session } = require('./session');
 const { I18n } = require('./i18n');
 const { SyncError } = require('./sync-error');
 
@@ -76,11 +78,18 @@ class SyncView {
             if (!folder) { throw new Error(this.i18n.t("errors.workspaceRequired")); }
             this.busy = true;
             await this.render();
+            const key = typeof message.key === 'string' ? ` ${JSON.stringify(message.key)}` : '';
+            this.output.appendLine(`${new Date().toISOString()} Started: ${raw.command}${key}`);
+            this.status = '';
             await this.execute(raw.command, message, folder);
+            const result = this.status ? `; ${this.status}` : '';
+            this.output.appendLine(`${new Date().toISOString()} Finished: ${raw.command}${key}${result}`);
         } catch (error) {
             this.error = true;
             this.status = this.i18n.error(error);
-            this.output.appendLine(`${new Date().toISOString()} ${this.status}`);
+            const failedKey = typeof message.key === 'string' ? JSON.stringify(message.key) : '';
+            this.output.appendLine(`${new Date().toISOString()} Failed: ${raw.command} ${failedKey}; ${this.status}`);
+            this.output.show(true);
             const action = await vscode.window.showErrorMessage(this.i18n.t("notification.error",
                 this.status), this.i18n.t("actions.diagnostics"));
             if (action) { this.output.show(true); }
@@ -118,6 +127,11 @@ class SyncView {
             return;
         }
         if (!settings.enabled) { throw new Error(this.i18n.t("errors.folderDisabled")); }
+        if (command === 'openTasks') {
+            const paths = folderPaths(folder, this.context);
+            await vscode.commands.executeCommand('revealInExplorer', vscode.Uri.file(paths.rootPath));
+            return;
+        }
         if (command === 'check') {
             const client = await this.client(folder);
             const result = JiraClient.record(await this.progress(this.i18n.t("progress.checkConnection"),
@@ -200,7 +214,8 @@ class SyncView {
 
     /** @param {string} command @param {Record<string,unknown>} message @param {vscode.WorkspaceFolder} folder */
     async issueCommand(command, message, folder) {
-        const offline = ['task', 'comments', 'files', 'search', 'external', 'comment', 'links'].includes(command);
+        const offline = ['task', 'comments', 'files', 'search', 'external', 'comment', 'links',
+            'fileManagerLeft', 'fileManagerRight', 'delete'].includes(command);
         const service = await this.service(folder, !offline);
         const issues = await service.list();
         const issue = issues.find((item) => item.key === message.key);
@@ -240,10 +255,54 @@ class SyncView {
             await this.progress(this.i18n.t("progress.sync",
                 issue.key), (signal) => service.syncIssue(issue.key,
                 signal));
+            await DownloadFormat.apply(issue.directory, this.output);
             this.status = this.i18n.t("status.issueUpdated", issue.key);
         } else if (command === 'task' || command === 'comments') {
             await vscode.commands.executeCommand('vscode.open',
                 vscode.Uri.file(path.join(issue.directory, `${command}.jira`)));
+        } else if (command === 'fileManagerLeft' || command === 'fileManagerRight') {
+            const side = command === 'fileManagerLeft' ? 'left' : 'right';
+            try {
+                if (!Session.fileManagerAvailable
+                    || !vscode.extensions.getExtension('alekvolsk.file-manager')) {
+                    throw new Error(this.i18n.t('errors.fileManagerUnavailable'));
+                }
+                const uri = vscode.Uri.file(issue.directory);
+                const stat = await vscode.workspace.fs.stat(uri);
+                if (!(stat.type & vscode.FileType.Directory)) {
+                    throw new Error(this.i18n.t('errors.fileManagerFolder'));
+                }
+                await vscode.commands.executeCommand(
+                    side === 'left' ? 'fileManager.openLeft' : 'fileManager.openRight', uri);
+                this.status = this.i18n.t(`status.fileManager${side === 'left' ? 'Left' : 'Right'}`, issue.key);
+                this.output.appendLine(`${new Date().toISOString()} ${this.status}`);
+            } catch (error) {
+                this.output.appendLine(`${new Date().toISOString()} File Manager: ${issue.key}; ${side}; `
+                    + this.i18n.error(error));
+                throw error;
+            }
+        } else if (command === 'delete') {
+            await service.store.safe(issue.directory);
+            if (path.dirname(issue.directory) !== service.store.root || path.basename(issue.directory) !== issue.key) {
+                throw new Error(this.i18n.t('errors.selectIssue'));
+            }
+            this.assertClean(issue.directory);
+            const count = await this.countFiles(vscode.Uri.file(issue.directory));
+            const confirm = this.i18n.t('actions.deleteIssue');
+            const approved = await vscode.window.showWarningMessage(
+                this.i18n.t('confirm.deleteIssue', issue.key, issue.directory, count), { modal: true }, confirm);
+            if (approved !== confirm) {
+                this.output.appendLine(`${new Date().toISOString()} Delete cancelled: ${issue.key}`);
+                return;
+            }
+            this.assertClean(issue.directory);
+            const release = await service.store.acquire();
+            try {
+                await service.store.safe(issue.directory);
+                await vscode.workspace.fs.delete(vscode.Uri.file(issue.directory), { recursive: true, useTrash: false });
+            } finally { await release(); }
+            this.status = this.i18n.t('status.issueDeleted', issue.key, count);
+            this.output.appendLine(`${new Date().toISOString()} ${this.status}`);
         } else if (command === 'files') {
             await vscode.commands.executeCommand('revealInExplorer', vscode.Uri.file(issue.directory));
         } else if (command === 'external') {
@@ -262,10 +321,20 @@ class SyncView {
         }
     }
 
+    /** Count leaf entries without following symbolic links. @param {vscode.Uri} directory */
+    async countFiles(directory) {
+        let count = 0;
+        for (const [name, type] of await vscode.workspace.fs.readDirectory(directory)) {
+            count += (type & vscode.FileType.Directory) && !(type & vscode.FileType.SymbolicLink)
+                ? await this.countFiles(vscode.Uri.joinPath(directory, name)) : 1;
+        }
+        return count;
+    }
+
     /** @param {string} directory */
     assertClean(directory) {
         const dirty = vscode.workspace.textDocuments.some((document) => document.isDirty
-            && path.dirname(document.uri.fsPath) === directory);
+            && (document.uri.fsPath === directory || document.uri.fsPath.startsWith(directory + path.sep)));
         if (dirty) { throw new Error(this.i18n.t("errors.unsavedIssue")); }
     }
 
@@ -291,9 +360,13 @@ class SyncView {
                 try {
                     const existing = (await service.list()).find((item) => item.key === key);
                     if (existing) { this.assertClean(existing.directory); }
-                    await service.importIssue(key, signal);
+                    this.output.appendLine(`${new Date().toISOString()} Import started: ${key}`);
+                    const imported = await service.importIssue(key, signal);
+                    await DownloadFormat.apply(imported.directory, this.output);
                     count++;
+                    this.output.appendLine(`${new Date().toISOString()} Import completed: ${key}`);
                 } catch (error) {
+                    this.output.appendLine(`${new Date().toISOString()} Import failed: ${key}; ${this.i18n.error(error)}`);
                     failures.push(`${key}: ${this.i18n.error(error)}`);
                     if (error instanceof SyncError && (['unauthorized', 'network', 'timeout'].includes(error.code)
                         || (error.code === 'httpStatus' && Number(error.params.status) >= 500))) { break; }
@@ -379,7 +452,7 @@ class SyncView {
             } catch { configured = false; }
         }
         await this.view?.webview.postMessage({
-            configured,
+            configured, fileManagerAvailable: Session.fileManagerAvailable,
             type: 'state', strings: this.i18n.strings,
                 locale: this.locale, busy: this.busy,
                 folder: this.folderUri, scope: this.scope,
@@ -399,6 +472,7 @@ class SyncView {
                 
             url: value('serverUrl', ''), workFolder: value('workFolder', '.jira'), hasToken,
             enabled: settings?.enabled ?? false, issues,
+            issueClickAction: config.get('issueClickAction', 'task'),
             status: this.i18n.warning || this.status, error: !!this.i18n.warning || this.error,
         });
     }

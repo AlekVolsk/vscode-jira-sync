@@ -5,5 +5,10 @@
     "config.serverUrl": "Jira 地址（HTTPS）。PAT 单独存储在 SecretStorage 中。",
     "config.workFolder": "任务文件夹：可指定绝对路径，或相对于工作区文件夹的路径。",
     "config.language": "Jira Sync 的语言。auto 跟随 VS Code 的语言；没有对应翻译时使用英语。",
-    "config.customTranslationsFile": "扩展宿主环境中 JSON 翻译文件的绝对路径（WSL：Linux 路径）。使用 i18n/en.json 中的键并覆盖 jiraSync.language；缺失键使用英语。留空：使用所选语言。编辑文件后请重新加载窗口。"
+    "config.customTranslationsFile": "扩展宿主环境中 JSON 翻译文件的绝对路径（WSL：Linux 路径）。使用 i18n/en.json 中的键并覆盖 jiraSync.language；缺失键使用英语。留空：使用所选语言。编辑文件后请重新加载窗口。",
+    "config.issueClickAction": "单击列表中的任务时执行的操作。",
+    "config.issueClickAction.task": "在编辑器中打开 task.jira。",
+    "config.issueClickAction.folder": "在 VS Code 资源管理器中显示任务文件夹。",
+    "config.issueClickAction.none": "不执行任何操作。",
+    "config.formatOnDownload": "下载文件时自动格式化（如果 Jira 文件格式化程序处于启用状态）。"
 }

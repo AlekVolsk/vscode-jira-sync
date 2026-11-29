@@ -26,6 +26,9 @@ function panelHtml(nonce, scriptUri, styleUri, source) {
 <p id="connectionState" class="muted"></p>
 <div class="actions">
 <button data-command="import" data-i18n="actions.import">Import issues</button>
+<button data-command="openTasks" class="secondary" data-i18n="actions.openTasks">Open</button>
+</div>
+<div class="actions">
 <button data-command="search" class="secondary" data-i18n="actions.search">Local search</button>
 <button
     data-command="refresh"
@@ -35,7 +38,6 @@ function panelHtml(nonce, scriptUri, styleUri, source) {
 >↻</button>
 </div>
 </section>
-<p id="status" role="status"></p>
 <section id="tasksSection" hidden>
 <div class="section-heading">
 <h2 data-i18n="issues.heading">Issues</h2>

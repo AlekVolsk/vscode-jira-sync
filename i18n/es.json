@@ -134,5 +134,16 @@
     "workspace.folder": "Carpeta del espacio de trabajo",
     "workspace.folders": "Carpetas del espacio de trabajo",
     "workspace.heading": "Espacio de trabajo",
-    "workspace.openFolder": "Abra una carpeta del espacio de trabajo"
+    "workspace.openFolder": "Abra una carpeta del espacio de trabajo",
+    "actions.fileManagerLeft": "Mostrar en el panel izquierdo del gestor de archivos",
+    "actions.fileManagerRight": "Mostrar en el panel derecho del gestor de archivos",
+    "errors.fileManagerUnavailable": "El gestor de archivos no está disponible.",
+    "errors.fileManagerFolder": "La carpeta de la incidencia no es un directorio.",
+    "status.fileManagerLeft": "Carpeta de la incidencia {0} abierta en el panel izquierdo del gestor de archivos.",
+    "status.fileManagerRight": "Carpeta de la incidencia {0} abierta en el panel derecho del gestor de archivos.",
+    "actions.deleteIssue": "Eliminar",
+    "confirm.deleteIssue": "Se eliminará la carpeta de la incidencia {0}: {1}\nArchivos: {2}. ¿Confirma esta acción irreversible?",
+    "status.issueDeleted": "Carpeta de la incidencia {0} eliminada; archivos: {1}.",
+    "actions.cancel": "Cancelar",
+    "actions.openTasks": "Abrir"
 }

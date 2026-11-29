@@ -5,5 +5,10 @@
     "config.serverUrl": "Adresa Jira (HTTPS). PAT je uložen samostatně v SecretStorage.",
     "config.workFolder": "Složka úloh: absolutní cesta nebo cesta relativní ke složce pracovního prostoru.",
     "config.language": "Jazyk Jira Sync. auto použije jazyk VS Code; bez překladu se použije angličtina.",
-    "config.customTranslationsFile": "Absolutní cesta k JSON souboru překladů v prostředí hostitele rozšíření (WSL: cesta Linux). Používá klíče i18n/en.json a přepisuje jiraSync.language; chybějící klíče jsou anglicky. Prázdné: zvolený jazyk. Po úpravě souboru znovu načtěte okno."
+    "config.customTranslationsFile": "Absolutní cesta k JSON souboru překladů v prostředí hostitele rozšíření (WSL: cesta Linux). Používá klíče i18n/en.json a přepisuje jiraSync.language; chybějící klíče jsou anglicky. Prázdné: zvolený jazyk. Po úpravě souboru znovu načtěte okno.",
+    "config.issueClickAction": "Akce při kliknutí na úlohu v seznamu.",
+    "config.issueClickAction.task": "Otevřít task.jira v editoru.",
+    "config.issueClickAction.folder": "Zobrazit složku úlohy v Průzkumníku VS Code.",
+    "config.issueClickAction.none": "Nedělat nic.",
+    "config.formatOnDownload": "Automaticky formátovat stažené soubory (pokud je aktivní formátovač souborů Jira)."
 }
