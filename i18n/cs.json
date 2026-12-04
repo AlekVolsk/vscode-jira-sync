@@ -10,7 +10,7 @@
     "actions.import": "Importovat úkoly",
     "actions.openInJira": "V Jira",
     "actions.publish": "Publikovat",
-    "actions.refreshLocal": "Obnovit bez připojení k Jira",
+    "actions.refreshLocal": "Obnovit úkoly a řešení",
     "actions.related": "Vazby",
     "actions.remove": "Odstranit",
     "actions.removeAccess": "Odstranit přístup",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Složka úkolu {0} bude odstraněna: {1}\nSouborů: {2}. Potvrzujete tuto nevratnou akci?",
     "status.issueDeleted": "Složka úkolu {0} odstraněna; souborů: {1}.",
     "actions.cancel": "Zrušit",
-    "actions.openTasks": "Otevřít"
+    "actions.openTasks": "Otevřít",
+    "actions.deleteClosed": "Odstranit všechny uzavřené úkoly",
+    "confirm.deleteClosed": "Odstranit všechny uzavřené úkoly ({0}) z {1}? Celé složky včetně místních souborů budou trvale odstraněny.\nÚkoly: {2}",
+    "status.noClosedIssues": "Žádné úkoly nejsou označeny jako uzavřené.",
+    "status.closedDeleted": "Odstraněné složky uzavřených úkolů: {0}.",
+    "errors.deleteClosed": "Odstraněno: {0}. Zbývá: {1}. Chyba: {2}",
+    "errors.resolutionCheck": "Jira není dostupná při kontrole řešení: {0} [kód: {1}]"
 }

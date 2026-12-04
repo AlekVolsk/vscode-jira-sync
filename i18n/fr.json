@@ -10,7 +10,7 @@
     "actions.import": "Importer des tickets",
     "actions.openInJira": "Dans Jira",
     "actions.publish": "Publier",
-    "actions.refreshLocal": "Actualiser sans contacter Jira",
+    "actions.refreshLocal": "Actualiser les tickets et les résolutions",
     "actions.related": "Liens",
     "actions.remove": "Supprimer",
     "actions.removeAccess": "Supprimer l’accès",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Le dossier du ticket {0} sera supprimé : {1}\nFichiers : {2}. Confirmez-vous cette action irréversible ?",
     "status.issueDeleted": "Dossier du ticket {0} supprimé ; fichiers : {1}.",
     "actions.cancel": "Annuler",
-    "actions.openTasks": "Ouvrir"
+    "actions.openTasks": "Ouvrir",
+    "actions.deleteClosed": "Supprimer tous les tickets fermés",
+    "confirm.deleteClosed": "Supprimer tous les tickets fermés ({0}) de {1} ? Les dossiers entiers, fichiers locaux compris, seront définitivement supprimés.\nTickets : {2}",
+    "status.noClosedIssues": "Aucun ticket connu comme fermé.",
+    "status.closedDeleted": "Dossiers de tickets fermés supprimés : {0}.",
+    "errors.deleteClosed": "Supprimés : {0}. Restants : {1}. Erreur : {2}",
+    "errors.resolutionCheck": "Jira indisponible pendant la vérification des résolutions : {0} [code : {1}]"
 }

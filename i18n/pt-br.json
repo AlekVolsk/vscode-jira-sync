@@ -10,7 +10,7 @@
     "actions.import": "Importar tarefas",
     "actions.openInJira": "No Jira",
     "actions.publish": "Publicar",
-    "actions.refreshLocal": "Atualizar sem acessar o Jira",
+    "actions.refreshLocal": "Atualizar tarefas e resoluções",
     "actions.related": "Relacionadas",
     "actions.remove": "Remover",
     "actions.removeAccess": "Remover acesso",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "A pasta da tarefa {0} será excluída: {1}\nArquivos: {2}. Confirma esta ação irreversível?",
     "status.issueDeleted": "Pasta da tarefa {0} excluída; arquivos: {1}.",
     "actions.cancel": "Cancelar",
-    "actions.openTasks": "Abrir"
+    "actions.openTasks": "Abrir",
+    "actions.deleteClosed": "Excluir todas as tarefas fechadas",
+    "confirm.deleteClosed": "Excluir todas as tarefas fechadas ({0}) de {1}? As pastas inteiras, incluindo arquivos locais, serão excluídas permanentemente.\nTarefas: {2}",
+    "status.noClosedIssues": "Nenhuma tarefa está marcada como fechada.",
+    "status.closedDeleted": "Pastas de tarefas fechadas excluídas: {0}.",
+    "errors.deleteClosed": "Excluídas: {0}. Restantes: {1}. Erro: {2}",
+    "errors.resolutionCheck": "Jira indisponível ao verificar resoluções: {0} [código: {1}]"
 }

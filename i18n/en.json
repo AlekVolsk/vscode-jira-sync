@@ -10,7 +10,7 @@
     "actions.import": "Import issues",
     "actions.openInJira": "In Jira",
     "actions.publish": "Publish",
-    "actions.refreshLocal": "Refresh without contacting Jira",
+    "actions.refreshLocal": "Refresh issues and resolutions",
     "actions.related": "Related",
     "actions.remove": "Remove",
     "actions.removeAccess": "Remove access",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "The folder for issue {0} will be deleted: {1}\nFiles: {2}. Do you confirm this irreversible action?",
     "status.issueDeleted": "Deleted folder for issue {0}; files: {1}.",
     "actions.cancel": "Cancel",
-    "actions.openTasks": "Open"
+    "actions.openTasks": "Open",
+    "actions.deleteClosed": "Delete all closed issues",
+    "confirm.deleteClosed": "Delete all closed issues ({0}) from {1}? Entire folders, including local files, will be permanently deleted.\nIssues: {2}",
+    "status.noClosedIssues": "No issues are known to be closed.",
+    "status.closedDeleted": "Deleted closed issue folders: {0}.",
+    "errors.deleteClosed": "Deleted: {0}. Remaining: {1}. Error: {2}",
+    "errors.resolutionCheck": "Jira unavailable during resolution check: {0} [code: {1}]"
 }

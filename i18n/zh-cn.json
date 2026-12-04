@@ -10,7 +10,7 @@
     "actions.import": "导入事项",
     "actions.openInJira": "在 Jira 中",
     "actions.publish": "发布",
-    "actions.refreshLocal": "刷新但不连接 Jira",
+    "actions.refreshLocal": "刷新问题和解决结果",
     "actions.related": "关联",
     "actions.remove": "删除",
     "actions.removeAccess": "删除访问权限",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "将删除问题 {0} 的文件夹：{1}\n文件数：{2}。是否确认此不可逆操作？",
     "status.issueDeleted": "已删除问题 {0} 的文件夹；文件数：{1}。",
     "actions.cancel": "取消",
-    "actions.openTasks": "打开"
+    "actions.openTasks": "打开",
+    "actions.deleteClosed": "删除所有已关闭的问题",
+    "confirm.deleteClosed": "从 {1} 删除所有已关闭的问题（{0} 个）？整个文件夹（包括本地文件）将被永久删除。\n问题：{2}",
+    "status.noClosedIssues": "没有已确认关闭的问题。",
+    "status.closedDeleted": "已删除的关闭问题文件夹：{0}。",
+    "errors.deleteClosed": "已删除：{0}。剩余：{1}。错误：{2}",
+    "errors.resolutionCheck": "检查解决结果时 Jira 不可用：{0} [代码：{1}]"
 }

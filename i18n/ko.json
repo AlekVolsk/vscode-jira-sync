@@ -10,7 +10,7 @@
     "actions.import": "이슈 가져오기",
     "actions.openInJira": "Jira에서",
     "actions.publish": "게시",
-    "actions.refreshLocal": "Jira에 연결하지 않고 새로 고침",
+    "actions.refreshLocal": "이슈 및 해결 상태 새로 고침",
     "actions.related": "관련 이슈",
     "actions.remove": "삭제",
     "actions.removeAccess": "액세스 삭제",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "이슈 {0}의 폴더가 삭제됩니다: {1}\n파일 수: {2}. 되돌릴 수 없는 이 작업을 확인하시겠습니까?",
     "status.issueDeleted": "이슈 {0}의 폴더를 삭제했습니다. 파일 수: {1}.",
     "actions.cancel": "취소",
-    "actions.openTasks": "열기"
+    "actions.openTasks": "열기",
+    "actions.deleteClosed": "종료된 모든 이슈 삭제",
+    "confirm.deleteClosed": "{1}에서 종료된 모든 이슈({0}개)를 삭제하시겠습니까? 로컬 파일을 포함한 전체 폴더가 영구 삭제됩니다.\n이슈: {2}",
+    "status.noClosedIssues": "종료된 것으로 확인된 이슈가 없습니다.",
+    "status.closedDeleted": "삭제된 종료 이슈 폴더: {0}개.",
+    "errors.deleteClosed": "삭제됨: {0}. 남음: {1}. 오류: {2}",
+    "errors.resolutionCheck": "해결 상태 확인 중 Jira에 연결할 수 없습니다: {0} [코드: {1}]"
 }

@@ -10,7 +10,7 @@
     "actions.import": "Importa ticket",
     "actions.openInJira": "In Jira",
     "actions.publish": "Pubblica",
-    "actions.refreshLocal": "Aggiorna senza contattare Jira",
+    "actions.refreshLocal": "Aggiorna segnalazioni e risoluzioni",
     "actions.related": "Collegamenti",
     "actions.remove": "Rimuovi",
     "actions.removeAccess": "Rimuovi accesso",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "La cartella della segnalazione {0} verrà eliminata: {1}\nFile: {2}. Confermi questa azione irreversibile?",
     "status.issueDeleted": "Cartella della segnalazione {0} eliminata; file: {1}.",
     "actions.cancel": "Annulla",
-    "actions.openTasks": "Apri"
+    "actions.openTasks": "Apri",
+    "actions.deleteClosed": "Elimina tutte le segnalazioni chiuse",
+    "confirm.deleteClosed": "Eliminare tutte le segnalazioni chiuse ({0}) da {1}? Le cartelle intere, inclusi i file locali, verranno eliminate definitivamente.\nSegnalazioni: {2}",
+    "status.noClosedIssues": "Nessuna segnalazione risulta chiusa.",
+    "status.closedDeleted": "Cartelle delle segnalazioni chiuse eliminate: {0}.",
+    "errors.deleteClosed": "Eliminate: {0}. Rimanenti: {1}. Errore: {2}",
+    "errors.resolutionCheck": "Jira non disponibile durante la verifica delle risoluzioni: {0} [codice: {1}]"
 }

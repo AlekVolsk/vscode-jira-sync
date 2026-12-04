@@ -10,7 +10,7 @@
     "actions.import": "Aufgaben importieren",
     "actions.openInJira": "In Jira",
     "actions.publish": "Veröffentlichen",
-    "actions.refreshLocal": "Ohne Jira-Verbindung aktualisieren",
+    "actions.refreshLocal": "Vorgänge und Lösungen aktualisieren",
     "actions.related": "Verknüpfungen",
     "actions.remove": "Entfernen",
     "actions.removeAccess": "Zugriff entfernen",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Der Ordner für Vorgang {0} wird gelöscht: {1}\nDateien: {2}. Bestätigen Sie diese unwiderrufliche Aktion?",
     "status.issueDeleted": "Ordner für Vorgang {0} gelöscht; Dateien: {1}.",
     "actions.cancel": "Abbrechen",
-    "actions.openTasks": "Öffnen"
+    "actions.openTasks": "Öffnen",
+    "actions.deleteClosed": "Alle abgeschlossenen Vorgänge löschen",
+    "confirm.deleteClosed": "Alle abgeschlossenen Vorgänge ({0}) aus {1} löschen? Ganze Ordner einschließlich lokaler Dateien werden endgültig gelöscht.\nVorgänge: {2}",
+    "status.noClosedIssues": "Keine Vorgänge sind als abgeschlossen bekannt.",
+    "status.closedDeleted": "Gelöschte Ordner abgeschlossener Vorgänge: {0}.",
+    "errors.deleteClosed": "Gelöscht: {0}. Verbleibend: {1}. Fehler: {2}",
+    "errors.resolutionCheck": "Jira bei der Lösungsprüfung nicht verfügbar: {0} [Code: {1}]"
 }

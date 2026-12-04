@@ -76,6 +76,13 @@ button:disabled { opacity: 0.5; cursor: default; }
     color: var(--vscode-foreground);
     text-decoration: underline;
 }
+.issue.closed h3,
+.issue.closed h3 a,
+.issue.closed h3 a:visited,
+.issue.closed h3 a:hover,
+.issue.closed h3 a:focus-visible {
+    color: var(--vscode-descriptionForeground);
+}
 .issue-menu { position: relative; flex: 0 0 28px; margin: 0; }
 .issue-menu > summary {
     list-style: none;

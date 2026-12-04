@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-04
+
+- Dim titles of closed issues based on Jira resolutions, checked silently at activation, on refresh, and after explicit network operations. Resolution snapshots stay in memory; check failures report the error code without undoing successful operations.
+- Delete all known closed issue folders from the current task folder after confirmation, without another Jira request. Unsaved documents block deletion; partial failures identify deleted and remaining issues.
+
 ## 1.1.0 — 2026-11-29
 
 - Open the configured issues folder in the built-in Explorer using the button beside Import; local search and refresh occupy a separate row.

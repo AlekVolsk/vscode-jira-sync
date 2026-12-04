@@ -10,7 +10,7 @@
     "actions.import": "Importar incidencias",
     "actions.openInJira": "En Jira",
     "actions.publish": "Publicar",
-    "actions.refreshLocal": "Actualizar sin contactar con Jira",
+    "actions.refreshLocal": "Actualizar incidencias y resoluciones",
     "actions.related": "Enlaces",
     "actions.remove": "Eliminar",
     "actions.removeAccess": "Eliminar acceso",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Se eliminará la carpeta de la incidencia {0}: {1}\nArchivos: {2}. ¿Confirma esta acción irreversible?",
     "status.issueDeleted": "Carpeta de la incidencia {0} eliminada; archivos: {1}.",
     "actions.cancel": "Cancelar",
-    "actions.openTasks": "Abrir"
+    "actions.openTasks": "Abrir",
+    "actions.deleteClosed": "Eliminar todas las incidencias cerradas",
+    "confirm.deleteClosed": "¿Eliminar todas las incidencias cerradas ({0}) de {1}? Se eliminarán permanentemente las carpetas completas, incluidos los archivos locales.\nIncidencias: {2}",
+    "status.noClosedIssues": "No hay incidencias marcadas como cerradas.",
+    "status.closedDeleted": "Carpetas de incidencias cerradas eliminadas: {0}.",
+    "errors.deleteClosed": "Eliminadas: {0}. Restantes: {1}. Error: {2}",
+    "errors.resolutionCheck": "Jira no disponible al comprobar resoluciones: {0} [código: {1}]"
 }

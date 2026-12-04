@@ -117,7 +117,7 @@ window.addEventListener('message', ({ data }) => {
     });
     for (const issue of sorted) {
         const row = document.createElement('div');
-        row.className = 'issue';
+        row.className = issue.closed ? 'issue closed' : 'issue';
         const title = document.createElement('h3');
         const key = document.createElement('strong');
         key.textContent = issue.key;

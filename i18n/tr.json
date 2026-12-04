@@ -10,7 +10,7 @@
     "actions.import": "İşleri içe aktar",
     "actions.openInJira": "Jira’da",
     "actions.publish": "Yayımla",
-    "actions.refreshLocal": "Jira’ya bağlanmadan yenile",
+    "actions.refreshLocal": "İşleri ve çözümleri yenile",
     "actions.related": "İlişkiler",
     "actions.remove": "Kaldır",
     "actions.removeAccess": "Erişimi kaldır",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "{0} işinin klasörü silinecek: {1}\nDosya sayısı: {2}. Bu geri alınamaz işlemi onaylıyor musunuz?",
     "status.issueDeleted": "{0} işinin klasörü silindi; dosya sayısı: {1}.",
     "actions.cancel": "İptal",
-    "actions.openTasks": "Aç"
+    "actions.openTasks": "Aç",
+    "actions.deleteClosed": "Kapatılmış tüm işleri sil",
+    "confirm.deleteClosed": "{1} içindeki kapatılmış tüm işler ({0}) silinsin mi? Yerel dosyalar dahil klasörlerin tamamı kalıcı olarak silinecek.\nİşler: {2}",
+    "status.noClosedIssues": "Kapalı olarak işaretlenmiş iş yok.",
+    "status.closedDeleted": "Silinen kapalı iş klasörleri: {0}.",
+    "errors.deleteClosed": "Silinen: {0}. Kalan: {1}. Hata: {2}",
+    "errors.resolutionCheck": "Çözümler denetlenirken Jira kullanılamıyor: {0} [kod: {1}]"
 }

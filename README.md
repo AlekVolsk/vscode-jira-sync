@@ -68,7 +68,9 @@ Open the **⋮** menu beside an issue to choose an action:
 
 Use **Local search** to find text in downloaded descriptions, comments, and issue metadata. Reading files and searching downloaded content do not require a live connection to Jira. Search shows up to 200 matches; narrow the query if you reach the limit.
 
-The **↻** button refreshes the local list only. It does not download updates from Jira.
+The **↻** button refreshes the local list and checks Jira resolutions without downloading descriptions or attachments. Issue titles are dimmed when Jira reports a resolution, regardless of status names. Resolutions are also checked silently when the extension activates and after explicit network operations. Results stay in memory; failed checks report an error code and retain the last known results.
+
+The **×** button beside refresh permanently deletes all issue folders currently known to be closed in the selected task folder, including your local files, after confirmation. It uses the last known resolutions without contacting Jira. Unknown issues are excluded, and unsaved documents block deletion. Jira issues themselves are never deleted.
 
 ## Keep context up to date
 

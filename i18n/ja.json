@@ -10,7 +10,7 @@
     "actions.import": "課題をインポート",
     "actions.openInJira": "Jira で開く",
     "actions.publish": "公開",
-    "actions.refreshLocal": "Jira に接続せず更新",
+    "actions.refreshLocal": "課題と解決状況を更新",
     "actions.related": "関連",
     "actions.remove": "削除",
     "actions.removeAccess": "アクセスを削除",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "課題 {0} のフォルダーを削除します: {1}\nファイル数: {2}。この操作は元に戻せません。続行しますか？",
     "status.issueDeleted": "課題 {0} のフォルダーを削除しました。ファイル数: {1}。",
     "actions.cancel": "キャンセル",
-    "actions.openTasks": "開く"
+    "actions.openTasks": "開く",
+    "actions.deleteClosed": "終了した課題をすべて削除",
+    "confirm.deleteClosed": "{1} から終了した課題（{0} 件）をすべて削除しますか？ローカルファイルを含むフォルダー全体が完全に削除されます。\n課題: {2}",
+    "status.noClosedIssues": "終了と確認された課題はありません。",
+    "status.closedDeleted": "終了した課題のフォルダーを {0} 件削除しました。",
+    "errors.deleteClosed": "削除済み: {0}。残り: {1}。エラー: {2}",
+    "errors.resolutionCheck": "解決状況の確認中に Jira に接続できません: {0} [コード: {1}]"
 }

@@ -33,9 +33,17 @@ function panelHtml(nonce, scriptUri, styleUri, source) {
 <button
     data-command="refresh"
     class="secondary"
-    title="Refresh without contacting Jira"
+    title="Refresh issues and resolutions"
     data-i18n-title="actions.refreshLocal"
 >↻</button>
+<button
+    data-command="deleteClosed"
+    class="secondary"
+    title="Delete all closed issues"
+    aria-label="Delete all closed issues"
+    data-i18n-title="actions.deleteClosed"
+    data-i18n-aria="actions.deleteClosed"
+>×</button>
 </div>
 </section>
 <section id="tasksSection" hidden>

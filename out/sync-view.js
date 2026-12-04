@@ -12,12 +12,16 @@ const { DownloadFormat } = require('./download-format');
 const { Session } = require('./session');
 const { I18n } = require('./i18n');
 const { SyncError } = require('./sync-error');
+const { IssueResolutions } = require('./issue-resolutions');
 
 /** Jira panel with explicit operations and isolated workspace context. */
 class SyncView {
     /** @param {vscode.ExtensionContext} context */
     constructor(context) {
         this.context = context;
+        this.resolutions = new IssueResolutions();
+        this.networkUsed = false;
+        this.initialization = Promise.resolve();
         const config = vscode.workspace.getConfiguration('jiraSync');
         const language = config.get('language', 'auto');
         this.locale = I18n.normalize(language === 'auto' ? vscode.env.language : language);
@@ -40,6 +44,54 @@ class SyncView {
             this.i18n = new I18n(context.extensionPath, this.locale, config.get('customTranslationsFile', ''));
             void this.render();
         }));
+    }
+
+    /** Start one silent check per configured task root. */
+    initialize() {
+        this.initialization = this.initializeResolutions();
+    }
+
+    /** Check configured folders without blocking local panel rendering. */
+    async initializeResolutions() {
+        if (!vscode.workspace.isTrusted) { return; }
+        const checked = new Set();
+        for (const folder of vscode.workspace.workspaceFolders || []) {
+            const settings = folderSettings(folder);
+            if (!settings.enabled || !settings.connectionId || !settings.serverUrl) { continue; }
+            try {
+                const scope = this.resolutionScope(folder);
+                if (checked.has(scope)) { continue; }
+                checked.add(scope);
+                if (!await this.context.secrets.get(secretKey(settings.connectionId))) { continue; }
+                await this.refreshResolutions(folder);
+            } catch (error) { await this.resolutionError(error); }
+        }
+        await this.render();
+    }
+
+    /** @param {vscode.WorkspaceFolder} folder */
+    resolutionScope(folder) {
+        const settings = folderSettings(folder);
+        return JSON.stringify([settings.connectionId, normalizeServerUrl(settings.serverUrl),
+            folderPaths(folder, this.context).rootPath]);
+    }
+
+    /** @param {vscode.WorkspaceFolder} folder */
+    async refreshResolutions(folder) {
+        if (!vscode.workspace.isTrusted || !folderSettings(folder).enabled) { return; }
+        const scope = this.resolutionScope(folder);
+        const service = await this.service(folder, false);
+        const issues = await service.list();
+        await this.resolutions.refresh(scope, issues.map((issue) => issue.key), await this.client(folder, false));
+    }
+
+    /** @param {unknown} error */
+    async resolutionError(error) {
+        const code = error instanceof SyncError && 'httpStatus' in error ? String(error.httpStatus)
+            : error instanceof SyncError ? error.code : 'unknown';
+        const detail = this.i18n.t('errors.resolutionCheck', this.i18n.error(error), code);
+        this.output.appendLine(`${new Date().toISOString()} ${detail}`);
+        void vscode.window.showErrorMessage(detail);
     }
 
     /** @param {vscode.WebviewView} view */
@@ -69,8 +121,13 @@ class SyncView {
         const message = /** @type {Record<string, unknown>} */ (raw);
         if (typeof message.folder === 'string') { this.folderUri = message.folder; }
         if (message.scope === 'folder' || message.scope === 'workspace') { this.scope = message.scope; }
+        if (['ready', 'select'].includes(raw.command)) { await this.render(); return; }
+        if (['refresh', 'deleteClosed', 'check', 'sync', 'import', 'links', 'comment'].includes(raw.command)) {
+            await this.initialization;
+        }
+        if (this.busy) { return; }
         try {
-            if (['ready', 'select', 'refresh'].includes(raw.command)) { await this.render(); return; }
+            this.networkUsed = false;
             if (!vscode.workspace.isTrusted) {
                 throw new Error(this.i18n.t("errors.workspaceUntrusted"));
             }
@@ -94,6 +151,15 @@ class SyncView {
                 this.status), this.i18n.t("actions.diagnostics"));
             if (action) { this.output.show(true); }
         } finally {
+            if (this.networkUsed) {
+                this.networkUsed = false;
+                const folder = this.folder();
+                if (folder) {
+                    try { await this.refreshResolutions(folder); }
+                    catch (error) { await this.resolutionError(error); }
+                }
+                this.networkUsed = false;
+            }
             this.busy = false;
             await this.render();
         }
@@ -127,6 +193,13 @@ class SyncView {
             return;
         }
         if (!settings.enabled) { throw new Error(this.i18n.t("errors.folderDisabled")); }
+        if (command === 'refresh') {
+            try { await this.refreshResolutions(folder); }
+            catch (error) { await this.resolutionError(error); }
+            finally { this.networkUsed = false; }
+            return;
+        }
+        if (command === 'deleteClosed') { await this.deleteClosed(folder); return; }
         if (command === 'openTasks') {
             const paths = folderPaths(folder, this.context);
             await vscode.commands.executeCommand('revealInExplorer', vscode.Uri.file(paths.rootPath));
@@ -145,8 +218,8 @@ class SyncView {
         await this.issueCommand(command, message, folder);
     }
 
-    /** @param {vscode.WorkspaceFolder} folder */
-    async client(folder) {
+    /** @param {vscode.WorkspaceFolder} folder @param {boolean} [trackRequest] */
+    async client(folder, trackRequest = true) {
         const settings = folderSettings(folder);
         if (!settings.connectionId || !settings.serverUrl) {
             throw new Error(this.i18n.t("errors.connectionRequired"));
@@ -154,7 +227,8 @@ class SyncView {
         const raw = await this.context.secrets.get(secretKey(settings.connectionId));
         if (!raw) { throw new Error(this.i18n.t("errors.tokenMissing")); }
         const credentials = parseCredentials(raw, settings.serverUrl);
-        return new JiraClient(credentials.serverUrl, credentials.token);
+        return new JiraClient(credentials.serverUrl, credentials.token,
+            trackRequest ? () => { this.networkUsed = true; } : undefined);
     }
 
     /** @param {Record<string,unknown>} message @param {vscode.WorkspaceFolder} folder */
@@ -300,6 +374,8 @@ class SyncView {
             try {
                 await service.store.safe(issue.directory);
                 await vscode.workspace.fs.delete(vscode.Uri.file(issue.directory), { recursive: true, useTrash: false });
+                this.resolutions.forget(this.resolutionScope(folder), issue.key);
+                await service.store.forget(issue.key);
             } finally { await release(); }
             this.status = this.i18n.t('status.issueDeleted', issue.key, count);
             this.output.appendLine(`${new Date().toISOString()} ${this.status}`);
@@ -319,6 +395,48 @@ class SyncView {
         } else if (command === 'comment') {
             await this.publish(folder, issue.key);
         }
+    }
+
+    /** Delete only folders confirmed closed by the current session snapshot. @param {vscode.WorkspaceFolder} folder */
+    async deleteClosed(folder) {
+        const service = await this.service(folder, false);
+        const scope = this.resolutionScope(folder);
+        const issues = (await service.list()).filter((issue) => this.resolutions.isClosed(scope, issue.key));
+        if (!issues.length) {
+            void vscode.window.showInformationMessage(this.i18n.t('status.noClosedIssues'));
+            return;
+        }
+        for (const issue of issues) {
+            await service.store.safe(issue.directory);
+            if (path.dirname(issue.directory) !== service.store.root || path.basename(issue.directory) !== issue.key) {
+                throw new Error(this.i18n.t('errors.selectIssue'));
+            }
+            this.assertClean(issue.directory);
+        }
+        const confirm = this.i18n.t('actions.deleteIssue');
+        const approved = await vscode.window.showWarningMessage(
+            this.i18n.t('confirm.deleteClosed', issues.length, service.store.root,
+                issues.map((issue) => issue.key).join(', ')), { modal: true }, confirm);
+        if (approved !== confirm) { return; }
+        const release = await service.store.acquire();
+        /** @type {string[]} */
+        const deleted = [];
+        try {
+            for (const issue of issues) { this.assertClean(issue.directory); }
+            for (const issue of issues) {
+                this.assertClean(issue.directory);
+                await service.store.safe(issue.directory);
+                await vscode.workspace.fs.delete(vscode.Uri.file(issue.directory), { recursive: true, useTrash: false });
+                this.resolutions.forget(scope, issue.key);
+                deleted.push(issue.key);
+                await service.store.forget(issue.key);
+            }
+        } catch (error) {
+            throw new Error(this.i18n.t('errors.deleteClosed', deleted.join(', ') || this.i18n.t('common.none'),
+                issues.filter((issue) => !deleted.includes(issue.key)).map((issue) => issue.key).join(', '),
+                this.i18n.error(error)));
+        } finally { await release(); }
+        this.status = this.i18n.t('status.closedDeleted', deleted.length);
     }
 
     /** Count leaf entries without following symbolic links. @param {vscode.Uri} directory */
@@ -471,7 +589,9 @@ class SyncView {
                 : this.i18n.t("connection.disabled"),
                 
             url: value('serverUrl', ''), workFolder: value('workFolder', '.jira'), hasToken,
-            enabled: settings?.enabled ?? false, issues,
+            enabled: settings?.enabled ?? false,
+            issues: issues.map((issue) => ({ ...issue,
+                closed: folder ? this.resolutions.isClosed(this.resolutionScope(folder), issue.key) : false })),
             issueClickAction: config.get('issueClickAction', 'task'),
             status: this.i18n.warning || this.status, error: !!this.i18n.warning || this.error,
         });

@@ -81,6 +81,15 @@ class JiraStore {
         }
     }
 
+    /** Drop metadata for a deleted task folder while the caller holds the root lock. @param {string} key */
+    async forget(key) {
+        const registry = await this.registry();
+        if (!Object.prototype.hasOwnProperty.call(registry, key)) { return; }
+        delete registry[key];
+        await fs.writeFile(path.join(this.storage, 'registry.tmp'), JSON.stringify(registry));
+        await fs.rename(path.join(this.storage, 'registry.tmp'), path.join(this.storage, 'registry.json'));
+    }
+
     /** Recover the journal before reading the registry. */
     async recover() {
         const journalPath = path.join(this.storage, 'journal.json');

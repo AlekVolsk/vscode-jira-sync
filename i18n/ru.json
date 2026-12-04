@@ -10,7 +10,7 @@
     "actions.import": "Импорт задач",
     "actions.openInJira": "В Jira",
     "actions.publish": "Публикация",
-    "actions.refreshLocal": "Без обращения к Jira",
+    "actions.refreshLocal": "Обновить задачи и резолюции",
     "actions.related": "Связи",
     "actions.remove": "Удалить",
     "actions.removeAccess": "Удалить доступ",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Папка задачи {0} будет удалена: {1}\nФайлов: {2}. Подтверждаете это необратимое действие?",
     "status.issueDeleted": "Папка задачи {0} удалена; файлов: {1}.",
     "actions.cancel": "Отмена",
-    "actions.openTasks": "Открыть"
+    "actions.openTasks": "Открыть",
+    "actions.deleteClosed": "Удалить все закрытые задачи",
+    "confirm.deleteClosed": "Удалить все закрытые задачи ({0}) из {1}? Папки будут удалены безвозвратно целиком, включая локальные файлы.\nЗадачи: {2}",
+    "status.noClosedIssues": "Нет задач, отмеченных закрытыми.",
+    "status.closedDeleted": "Удалено папок закрытых задач: {0}.",
+    "errors.deleteClosed": "Удалено: {0}. Осталось: {1}. Ошибка: {2}",
+    "errors.resolutionCheck": "Jira недоступна при проверке резолюций: {0} [код: {1}]"
 }

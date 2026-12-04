@@ -8,6 +8,7 @@ const { Session } = require('./session');
 function activate(context) {
     Session.initialize();
     const provider = new SyncView(context);
+    provider.initialize();
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('jiraSync.main', provider));
 }
 

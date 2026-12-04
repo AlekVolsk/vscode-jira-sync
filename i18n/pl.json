@@ -10,7 +10,7 @@
     "actions.import": "Importuj zgłoszenia",
     "actions.openInJira": "W Jira",
     "actions.publish": "Publikuj",
-    "actions.refreshLocal": "Odśwież bez łączenia z Jira",
+    "actions.refreshLocal": "Odśwież zadania i rozwiązania",
     "actions.related": "Powiązania",
     "actions.remove": "Usuń",
     "actions.removeAccess": "Usuń dostęp",
@@ -145,5 +145,11 @@
     "confirm.deleteIssue": "Folder zadania {0} zostanie usunięty: {1}\nPlików: {2}. Czy potwierdzasz tę nieodwracalną operację?",
     "status.issueDeleted": "Usunięto folder zadania {0}; plików: {1}.",
     "actions.cancel": "Anuluj",
-    "actions.openTasks": "Otwórz"
+    "actions.openTasks": "Otwórz",
+    "actions.deleteClosed": "Usuń wszystkie zamknięte zadania",
+    "confirm.deleteClosed": "Usunąć wszystkie zamknięte zadania ({0}) z {1}? Całe foldery wraz z plikami lokalnymi zostaną trwale usunięte.\nZadania: {2}",
+    "status.noClosedIssues": "Brak zadań oznaczonych jako zamknięte.",
+    "status.closedDeleted": "Usunięte foldery zamkniętych zadań: {0}.",
+    "errors.deleteClosed": "Usunięto: {0}. Pozostało: {1}. Błąd: {2}",
+    "errors.resolutionCheck": "Jira niedostępna podczas sprawdzania rozwiązań: {0} [kod: {1}]"
 }

@@ -2,7 +2,7 @@
     "name": "jira-sync",
     "displayName": "Jira Sync",
     "description": "%extension.description%",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "publisher": "AlekVolsk",
     "author": "AlekVolsk",
     "license": "BSD-3-Clause",

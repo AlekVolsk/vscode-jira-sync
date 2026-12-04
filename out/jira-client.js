@@ -9,8 +9,9 @@ class JiraClient {
     static timeout = 60000;
     static maxBody = 16 * 1024 * 1024;
 
-    /** @param {string} serverUrl @param {string} token */
-    constructor(serverUrl, token) {
+    /** @param {string} serverUrl @param {string} token @param {(() => void)} [onRequest] */
+    constructor(serverUrl, token, onRequest) {
+        this.onRequest = onRequest;
         this.serverUrl = normalizeServerUrl(serverUrl);
         if (!token.trim() || /[\r\n]/.test(token)) {
             throw new SyncError('invalidPat');
@@ -25,7 +26,13 @@ class JiraClient {
         }
         const result = await this.request(new URL(`${this.serverUrl}/rest/api/2/${endpoint}`), 'GET', undefined,
             {}, signal);
-        return JiraClient.parseResponse(result.status, result.data.toString('utf8'));
+        try { return JiraClient.parseResponse(result.status, result.data.toString('utf8')); }
+        catch (error) {
+            if (error instanceof SyncError) {
+                Object.assign(error, { httpStatus: result.status });
+            }
+            throw error;
+        }
     }
 
     /**
@@ -38,6 +45,7 @@ class JiraClient {
             url.username || url.password) {
             throw new SyncError('unsafeAttachmentUrl');
         }
+        this.onRequest?.();
         for (let attempt = 0; ; attempt++) {
             signal?.throwIfAborted();
             try {
