@@ -128,6 +128,7 @@
     "status.accessRemoved": "Erişim kaldırıldı. Yerel dosyalar korundu.",
     "status.folderDisabled": "Bu klasör için Jira devre dışı.",
     "status.folderEnabled": "Bu klasör için Jira etkin.",
+    "status.syncingIssues": "Görevler eşitleniyor, lütfen bekleyin",
     "status.issueUpdated": "{0} güncellendi.",
     "status.removalCancelled": "Kaldırma iptal edildi.",
     "status.settingsSaved": "Ayarlar kaydedildi. Sunucuyu test düğmesiyle doğrulayın.",

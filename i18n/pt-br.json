@@ -128,6 +128,7 @@
     "status.accessRemoved": "Acesso removido. Arquivos locais mantidos.",
     "status.folderDisabled": "O Jira está desativado nesta pasta.",
     "status.folderEnabled": "O Jira está ativado nesta pasta.",
+    "status.syncingIssues": "Sincronizando tarefas, aguarde",
     "status.issueUpdated": "{0} atualizada.",
     "status.removalCancelled": "Remoção cancelada.",
     "status.settingsSaved": "Configurações salvas. Use o botão de teste para verificar o servidor.",

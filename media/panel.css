@@ -42,6 +42,12 @@ button.secondary {
 }
 button:disabled { opacity: 0.5; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sync-notice {
+    padding: 10px;
+    border: 1px solid var(--vscode-inputValidation-infoBorder, var(--vscode-focusBorder));
+    background: var(--vscode-inputValidation-infoBackground);
+    color: var(--vscode-inputValidation-infoForeground, var(--vscode-foreground));
+}
 .muted { color: var(--vscode-descriptionForeground); }
 #status { white-space: pre-wrap; }
 #status.error { color: var(--vscode-errorForeground); }

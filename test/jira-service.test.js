@@ -8,7 +8,7 @@ const { JiraService } = require('../out/jira-service');
 const { JiraStore } = require('../out/jira-store');
 const { JiraClient } = require('../out/jira-client');
 
-async function fixture(t) {
+async function fixture(t, options = {}) {
     const base = await fs.mkdtemp(path.join(os.tmpdir(), 'jira-service-'));
     t.after(() => fs.rm(base, { recursive: true, force: true }));
     let attachments = [{ id: '1', filename: '../file.txt', content: 'https://jira.test/a', size: 3 }];
@@ -20,7 +20,7 @@ async function fixture(t) {
         publish: async () => ({ uploaded: [], commentPublished: true }),
     };
     const service = new JiraService({ rootPath: path.join(base, 'tasks'), storagePath: path.join(base, 'storage'),
-        connectionId: 'test', serverUrl: 'https://jira.test', client });
+        connectionId: 'test', serverUrl: 'https://jira.test', client, ...options });
     return { service, base, setAttachments: (value) => { attachments = value; } };
 }
 
@@ -28,6 +28,8 @@ test('import, raw wiki, search, obsolete archive, unknown files preserved', asyn
     const { service, setAttachments } = await fixture(t);
     const entry = await service.importIssue('EP-1');
     assert.equal(entry.links[0].key, 'EP-2');
+    assert.ok((await fs.readFile(path.join(entry.directory, 'task.jira'), 'utf8'))
+        .includes('* Jira: [https://jira.test/browse/EP-1|https://jira.test/browse/EP-1]'));
     assert.match(await fs.readFile(path.join(entry.directory, 'task.jira'), 'utf8'), /^wiki \*raw\*/);
     await fs.writeFile(path.join(entry.directory, 'mine.txt'), 'keep');
     assert.equal((await service.search('needle'))[0].source, 'comments.jira');
@@ -40,6 +42,32 @@ test('import, raw wiki, search, obsolete archive, unknown files preserved', asyn
     await service.syncIssue('EP-1');
     const task = await fs.readFile(path.join(entry.directory, 'task.jira'), 'utf8');
     assert.equal(task.match(/h2\. Jira Sync/g).length, 1);
+});
+
+test('issue heading is optional, precedes the description and does not accumulate on sync', async (t) => {
+    const { service } = await fixture(t, { includeIssueHeading: true });
+    const entry = await service.importIssue('EP-1');
+    const taskPath = path.join(entry.directory, 'task.jira');
+    const commentsPath = path.join(entry.directory, 'comments.jira');
+    const expectedPrefix = 'h1. EP-1. Title\n\nwiki *raw*\n\n----\nh2. Jira Sync\n';
+    assert.ok((await fs.readFile(taskPath, 'utf8')).startsWith(expectedPrefix));
+    assert.equal(entry.description, 'wiki *raw*');
+    const comments = await fs.readFile(commentsPath, 'utf8');
+    assert.ok(comments.startsWith('h2. ID '));
+    await service.syncIssue('EP-1');
+    const task = await fs.readFile(taskPath, 'utf8');
+    assert.ok(task.startsWith(expectedPrefix));
+    assert.equal(task.match(/h1\. EP-1\. Title/g).length, 1);
+    assert.equal(await fs.readFile(commentsPath, 'utf8'), comments);
+    service.includeIssueHeading = false;
+    await service.syncIssue('EP-1');
+    assert.equal(await fs.readFile(taskPath, 'utf8'), task.slice('h1. EP-1. Title\n\n'.length));
+});
+
+test('issue heading is disabled when explicitly set to false', async (t) => {
+    const { service } = await fixture(t, { includeIssueHeading: false });
+    const entry = await service.importIssue('EP-1');
+    assert.ok((await fs.readFile(path.join(entry.directory, 'task.jira'), 'utf8')).startsWith('wiki *raw*\n\n'));
 });
 
 test('папки остаются видимыми и обновляются после потери метаданных', async (t) => {

@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Abrir task.jira en el editor.",
     "config.issueClickAction.folder": "Mostrar la carpeta de la incidencia en el Explorador de VS Code.",
     "config.issueClickAction.none": "No hacer nada.",
+    "config.includeIssueHeading": "Incluir la clave y el título de la incidencia como encabezado al principio de task.jira al importar o sincronizar.",
     "config.formatOnDownload": "Aplicar formato automático al descargar archivos (si hay un formateador de archivos Jira activo)."
 }

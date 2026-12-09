@@ -66,6 +66,75 @@ test('bulk deletion uses cached resolutions without Jira and excludes unknown is
     assert.equal(result.view.resolutions.isClosed('scope', 'EP-1'), false);
 });
 
+test('issue reading remains available during a pending sync without releasing its busy state', async () => {
+    const { view } = await run({ none: true });
+    const events = [];
+    let finishSync;
+    const pending = new Promise((resolve) => { finishSync = resolve; });
+    view.busy = false;
+    view.output = { appendLine: () => {} };
+    view.folder = () => ({});
+    view.render = async () => {};
+    view.initialization = Promise.resolve();
+    view.execute = async (command) => { events.push(command); await pending; };
+    view.issueCommand = async (command) => events.push(command);
+    const sync = view.dispatch({ command: 'sync' });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(view.busy, true);
+    for (const command of ['task', 'comments', 'files', 'external', 'fileManagerLeft', 'fileManagerRight']) {
+        await view.dispatch({ command, key: 'EP-1' });
+        assert.ok(events.includes(command), command);
+        assert.equal(view.busy, true);
+    }
+    for (const command of ['sync', 'links', 'comment', 'delete', 'import', 'save']) {
+        await view.dispatch({ command, key: 'EP-1' });
+    }
+    assert.deepEqual(events, ['sync', 'task', 'comments', 'files', 'external', 'fileManagerLeft', 'fileManagerRight']);
+    finishSync();
+    await sync;
+    assert.equal(view.busy, false);
+});
+
+test('synchronization notice state resets after success, failure and cancellation', async () => {
+    for (const command of ['sync', 'import', 'save']) {
+        for (const failure of [null, new Error('network'), new Error('cancelled')]) {
+            const { view, stub } = await run({ none: true });
+            const states = [];
+            view.busy = false;
+            view.folder = () => ({});
+            view.initialization = Promise.resolve();
+            view.output = { appendLine: () => {}, show: () => {} };
+            stub.window.showErrorMessage = async () => undefined;
+            view.render = async () => states.push({ busy: view.busy, synchronizing: view.synchronizing });
+            view.execute = async () => { if (failure) throw failure; };
+            await view.dispatch({ command });
+            assert.deepEqual(states, [
+                { busy: true, synchronizing: command !== 'save' },
+                { busy: false, synchronizing: false },
+            ]);
+        }
+    }
+});
+
+test('concurrent issue reading never opens the registry or recovers an active transaction', async () => {
+    const { view, stub } = await run({ none: true });
+    const opened = [];
+    stub.commands = { executeCommand: async (...args) => opened.push(args) };
+    view.service = async () => ({
+        list: () => { throw Error('Must not recover the active transaction'); },
+        store: { root: '/tasks', safe: async () => {} },
+    });
+    await view.issueCommand('task', { key: 'EP-1' }, {}, true);
+    await view.issueCommand('comments', { key: 'EP-1' }, {}, true);
+    await view.issueCommand('files', { key: 'EP-1' }, {}, true);
+    assert.deepEqual(opened, [
+        ['vscode.open', '/tasks/EP-1/task.jira'],
+        ['vscode.open', '/tasks/EP-1/comments.jira'],
+        ['revealInExplorer', '/tasks/EP-1'],
+    ]);
+    await assert.rejects(view.issueCommand('task', { key: '../escape' }, {}, true), /errors.selectIssue/);
+});
+
 test('cancelling confirmation deletes nothing', async () => {
     assert.deepEqual((await run({ cancel: true })).deleted, []);
 });

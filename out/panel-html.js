@@ -24,6 +24,8 @@ function panelHtml(nonce, scriptUri, styleUri, source) {
 <section id="operations" hidden>
 <h2 id="workspaceTitle" data-i18n="workspace.heading">Workspace</h2>
 <p id="connectionState" class="muted"></p>
+<p id="syncNotice" class="sync-notice" role="status" data-i18n="status.syncingIssues" hidden></p>
+<div id="operationButtons">
 <div class="actions">
 <button data-command="import" data-i18n="actions.import">Import issues</button>
 <button data-command="openTasks" class="secondary" data-i18n="actions.openTasks">Open</button>
@@ -44,6 +46,7 @@ function panelHtml(nonce, scriptUri, styleUri, source) {
     data-i18n-title="actions.deleteClosed"
     data-i18n-aria="actions.deleteClosed"
 >×</button>
+</div>
 </div>
 </section>
 <section id="tasksSection" hidden>

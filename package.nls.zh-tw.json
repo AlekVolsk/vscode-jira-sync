@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "在編輯器中開啟 task.jira。",
     "config.issueClickAction.folder": "在 VS Code 檔案總管中顯示議題資料夾。",
     "config.issueClickAction.none": "不執行任何動作。",
+    "config.includeIssueHeading": "匯入或同步時，在 task.jira 開頭加入包含議題索引鍵與標題的標題行。",
     "config.formatOnDownload": "下載檔案時自動格式化（如果 Jira 檔案格式化工具已啟用）。"
 }

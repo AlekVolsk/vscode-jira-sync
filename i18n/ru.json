@@ -128,6 +128,7 @@
     "status.accessRemoved": "Доступ удалён. Локальные файлы сохранены.",
     "status.folderDisabled": "Jira отключена для этой папки.",
     "status.folderEnabled": "Jira включена для этой папки.",
+    "status.syncingIssues": "Синхронизация задач, подождите",
     "status.issueUpdated": "{0} обновлена.",
     "status.removalCancelled": "Удаление отменено.",
     "status.settingsSaved": "Настройки сохранены. Проверьте сервер кнопкой проверки.",

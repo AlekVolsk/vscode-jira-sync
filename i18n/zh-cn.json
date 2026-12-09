@@ -128,6 +128,7 @@
     "status.accessRemoved": "访问权限已删除，本地文件已保留。",
     "status.folderDisabled": "此文件夹已禁用 Jira。",
     "status.folderEnabled": "此文件夹已启用 Jira。",
+    "status.syncingIssues": "正在同步任务，请稍候",
     "status.issueUpdated": "已更新 {0}。",
     "status.removalCancelled": "已取消删除。",
     "status.settingsSaved": "设置已保存。请使用测试按钮验证服务器。",

@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "エディターで task.jira を開きます。",
     "config.issueClickAction.folder": "VS Code のエクスプローラーで課題フォルダーを表示します。",
     "config.issueClickAction.none": "何もしません。",
+    "config.includeIssueHeading": "インポートまたは同期時に、課題キーとタイトルを見出しとして task.jira の先頭に追加します。",
     "config.formatOnDownload": "ファイル取得時に自動整形する（Jira ファイルのフォーマッターが有効な場合）。"
 }

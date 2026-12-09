@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-09
+
+- Replace the buttons above the issue list with a synchronization notice during issue imports and synchronization, restoring them when the operation finishes, fails, or is cancelled.
+- Keep issue menus, descriptions, comments, folders, and Jira links accessible during synchronization. Synchronization, related-issue imports, comment publication, and deletion remain disabled while an operation is running.
+- Optionally prepend the issue key and title as an `h1.` heading to downloaded `task.jira` files before automatic formatting. Disabled by default; configurable per workspace folder.
+- Render the Jira issue URL in the downloaded metadata section as a clickable Jira wiki link.
+
 ## 1.2.0 — 2026-12-04
 
 - Dim titles of closed issues based on Jira resolutions, checked silently at activation, on refresh, and after explicit network operations. Resolution snapshots stay in memory; check failures report the error code without undoing successful operations.

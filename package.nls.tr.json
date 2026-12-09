@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "task.jira dosyasını düzenleyicide aç.",
     "config.issueClickAction.folder": "Görev klasörünü VS Code Gezgini’nde göster.",
     "config.issueClickAction.none": "Hiçbir şey yapma.",
+    "config.includeIssueHeading": "İçe aktarırken veya eşitlerken görev anahtarını ve başlığını task.jira dosyasının başına başlık olarak ekle.",
     "config.formatOnDownload": "Dosyalar indirilirken otomatik biçimlendirme uygula (bir Jira dosya biçimlendiricisi etkinse)."
 }

@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Открыть task.jira в редакторе.",
     "config.issueClickAction.folder": "Показать папку задачи в проводнике VS Code.",
     "config.issueClickAction.none": "Ничего не делать.",
+    "config.includeIssueHeading": "Включать заголовок задачи в начало файла task.jira при импорте или синхронизации: ключ и название задачи.",
     "config.formatOnDownload": "Применять автоформатирование при получении файлов (если активен форматировщик Jira-файлов)."
 }

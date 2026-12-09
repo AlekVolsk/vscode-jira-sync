@@ -31,6 +31,7 @@ class SyncView {
         this.folderUri = '';
         this.scope = 'workspace';
         this.busy = false;
+        this.synchronizing = false;
         this.status = '';
         this.error = false;
         this.output = vscode.window.createOutputChannel('Jira Sync');
@@ -117,8 +118,23 @@ class SyncView {
     /** @param {unknown} raw */
     async dispatch(raw) {
         if (!raw || typeof raw !== 'object' || !('command' in raw) || typeof raw.command !== 'string') { return; }
-        if (this.busy) { return; }
         const message = /** @type {Record<string, unknown>} */ (raw);
+        if (this.busy) {
+            if (!['task', 'comments', 'files', 'external', 'fileManagerLeft', 'fileManagerRight']
+                .includes(raw.command)) { return; }
+            if (!vscode.workspace.isTrusted) { return; }
+            const folder = this.folder();
+            if (!folder || (message.folder !== undefined && message.folder !== folder.uri.toString())) { return; }
+            try {
+                await this.issueCommand(raw.command, message, folder, true);
+            } catch (error) {
+                const message = this.i18n.error(error);
+                this.output.appendLine(`${new Date().toISOString()} Failed: ${raw.command}; ${message}`);
+                this.output.show(true);
+                void vscode.window.showErrorMessage(this.i18n.t('notification.error', message));
+            }
+            return;
+        }
         if (typeof message.folder === 'string') { this.folderUri = message.folder; }
         if (message.scope === 'folder' || message.scope === 'workspace') { this.scope = message.scope; }
         if (['ready', 'select'].includes(raw.command)) { await this.render(); return; }
@@ -134,6 +150,7 @@ class SyncView {
             const folder = this.folder();
             if (!folder) { throw new Error(this.i18n.t("errors.workspaceRequired")); }
             this.busy = true;
+            this.synchronizing = ['sync', 'import'].includes(raw.command);
             await this.render();
             const key = typeof message.key === 'string' ? ` ${JSON.stringify(message.key)}` : '';
             this.output.appendLine(`${new Date().toISOString()} Started: ${raw.command}${key}`);
@@ -161,6 +178,7 @@ class SyncView {
                 this.networkUsed = false;
             }
             this.busy = false;
+            this.synchronizing = false;
             await this.render();
         }
     }
@@ -283,16 +301,28 @@ class SyncView {
         const paths = folderPaths(folder, this.context);
         const { JiraService } = require('./jira-service');
         return new JiraService({ ...paths, connectionId: settings.connectionId, serverUrl: settings.serverUrl,
+            includeIssueHeading: settings.includeIssueHeading,
             client: online ? await this.client(folder) : new JiraClient(settings.serverUrl, 'offline') });
     }
 
-    /** @param {string} command @param {Record<string,unknown>} message @param {vscode.WorkspaceFolder} folder */
-    async issueCommand(command, message, folder) {
+    /**
+     * @param {string} command @param {Record<string,unknown>} message
+     * @param {vscode.WorkspaceFolder} folder @param {boolean} [readingWhileBusy]
+     */
+    async issueCommand(command, message, folder, readingWhileBusy = false) {
         const offline = ['task', 'comments', 'files', 'search', 'external', 'comment', 'links',
             'fileManagerLeft', 'fileManagerRight', 'delete'].includes(command);
         const service = await this.service(folder, !offline);
-        const issues = await service.list();
-        const issue = issues.find((item) => item.key === message.key);
+        const issues = readingWhileBusy ? [] : await service.list();
+        let issue = issues.find((item) => item.key === message.key);
+        if (readingWhileBusy && typeof message.key === 'string'
+            && message.key !== '.' && message.key !== '..' && message.key.length > 0
+            && !/[\/\\\x00]/.test(message.key)) {
+            const directory = path.join(service.store.root, message.key);
+            await service.store.safe(directory);
+            issue = { key: message.key, directory, summary: '', syncedAt: '', links: [],
+                description: '', attachments: [], managed: [] };
+        }
         if (command === 'import') {
             const input = await vscode.window.showInputBox({
                 title: this.i18n.t("import.keysPrompt"),
@@ -469,6 +499,10 @@ class SyncView {
 
     /** @param {import('./jira-service').JiraService} service @param {string[]} keys */
     async importKeys(service, keys) {
+        if (!this.synchronizing) {
+            this.synchronizing = true;
+            await this.render();
+        }
         /** @type {string[]} */
         const failures = [];
         let count = 0;
@@ -572,7 +606,7 @@ class SyncView {
         await this.view?.webview.postMessage({
             configured, fileManagerAvailable: Session.fileManagerAvailable,
             type: 'state', strings: this.i18n.strings,
-                locale: this.locale, busy: this.busy,
+                locale: this.locale, busy: this.busy, synchronizing: this.synchronizing,
                 folder: this.folderUri, scope: this.scope,
                 
             folders: folders.map((item) => {

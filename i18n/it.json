@@ -128,6 +128,7 @@
     "status.accessRemoved": "Accesso rimosso. I file locali sono stati conservati.",
     "status.folderDisabled": "Jira è disabilitato per questa cartella.",
     "status.folderEnabled": "Jira è abilitato per questa cartella.",
+    "status.syncingIssues": "Sincronizzazione dei ticket, attendere",
     "status.issueUpdated": "{0} aggiornato.",
     "status.removalCancelled": "Rimozione annullata.",
     "status.settingsSaved": "Impostazioni salvate. Usa il pulsante di verifica per controllare il server.",

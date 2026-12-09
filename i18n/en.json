@@ -128,6 +128,7 @@
     "status.accessRemoved": "Access removed. Local files have been kept.",
     "status.folderDisabled": "Jira is disabled for this folder.",
     "status.folderEnabled": "Jira is enabled for this folder.",
+    "status.syncingIssues": "Synchronizing issues, please wait",
     "status.issueUpdated": "{0} updated.",
     "status.removalCancelled": "Removal cancelled.",
     "status.settingsSaved": "Settings saved. Use the test button to verify the server.",

@@ -20,13 +20,15 @@ class JiraService {
     static activeRoots = new Set();
 
     /**
-     * @param {{rootPath:string,storagePath:string,connectionId:string,serverUrl:string,client:JiraClient}} options
+     * @param {{rootPath:string,storagePath:string,connectionId:string,serverUrl:string,
+     * client:JiraClient,includeIssueHeading?:boolean}} options
      */
     constructor(options) {
         this.client = options.client;
         this.store = new JiraStore(options.rootPath, options.storagePath,
             `${options.connectionId}\n${options.serverUrl}\n${path.resolve(options.rootPath)}`);
         this.serverUrl = options.serverUrl;
+        this.includeIssueHeading = options.includeIssueHeading ?? false;
         this.busy = false;
     }
 
@@ -128,11 +130,12 @@ class JiraService {
             }
             const links = JiraService.links(fields.issuelinks);
             const section = ['----', 'h2. Jira Sync', `* Key: ${key}`, `* Summary: ${fields.summary}`,
-                `* Jira: ${this.serverUrl}/browse/${key}`,
+                `* Jira: [${this.serverUrl}/browse/${key}|${this.serverUrl}/browse/${key}]`,
                 ...links.map((link) => `* Link: ${link.direction} ${link.type} ${link.key}`),
                 'h3. Attachments', ...attachments.map((item) =>
                     `* ${item.obsolete ? 'Archived: ' : ''}[${item.name}|${item.path}] (ID ${item.id})`)].join('\n');
-            files.set('task.jira', Buffer.from(`${fields.description || ''}\n\n${section}\n`));
+            const heading = this.includeIssueHeading ? `h1. ${key}. ${fields.summary}\n\n` : '';
+            files.set('task.jira', Buffer.from(`${heading}${fields.description || ''}\n\n${section}\n`));
             const comments = issue.comments.map((comment) => {
                 if (typeof comment.body !== 'string') { throw new SyncError('invalidComment'); }
                 const author = JiraClient.record(comment.author);

@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "在编辑器中打开 task.jira。",
     "config.issueClickAction.folder": "在 VS Code 资源管理器中显示任务文件夹。",
     "config.issueClickAction.none": "不执行任何操作。",
+    "config.includeIssueHeading": "导入或同步时，在 task.jira 开头添加包含任务键和标题的标题行。",
     "config.formatOnDownload": "下载文件时自动格式化（如果 Jira 文件格式化程序处于启用状态）。"
 }

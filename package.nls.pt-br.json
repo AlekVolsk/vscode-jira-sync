@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Abrir task.jira no editor.",
     "config.issueClickAction.folder": "Mostrar a pasta da tarefa no Explorador do VS Code.",
     "config.issueClickAction.none": "Não fazer nada.",
+    "config.includeIssueHeading": "Incluir a chave e o título da tarefa como cabeçalho no início de task.jira ao importar ou sincronizar.",
     "config.formatOnDownload": "Aplicar formatação automática ao baixar arquivos (se um formatador de arquivos Jira estiver ativo)."
 }

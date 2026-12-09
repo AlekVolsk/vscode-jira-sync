@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Open task.jira in the editor.",
     "config.issueClickAction.folder": "Reveal the issue folder in the VS Code Explorer.",
     "config.issueClickAction.none": "Do nothing.",
+    "config.includeIssueHeading": "Include the issue key and title as a heading at the start of task.jira when importing or synchronizing.",
     "config.formatOnDownload": "Apply automatic formatting when downloading files (if a Jira file formatter is active)."
 }

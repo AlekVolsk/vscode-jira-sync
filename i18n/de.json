@@ -128,6 +128,7 @@
     "status.accessRemoved": "Zugriff entfernt. Lokale Dateien bleiben erhalten.",
     "status.folderDisabled": "Jira ist für diesen Ordner deaktiviert.",
     "status.folderEnabled": "Jira ist für diesen Ordner aktiviert.",
+    "status.syncingIssues": "Aufgaben werden synchronisiert, bitte warten",
     "status.issueUpdated": "{0} aktualisiert.",
     "status.removalCancelled": "Entfernen abgebrochen.",
     "status.settingsSaved": "Einstellungen gespeichert. Server mit der Testschaltfläche prüfen.",

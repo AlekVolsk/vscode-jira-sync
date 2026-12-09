@@ -128,6 +128,7 @@
     "status.accessRemoved": "Acceso eliminado. Se conservaron los archivos locales.",
     "status.folderDisabled": "Jira está desactivado para esta carpeta.",
     "status.folderEnabled": "Jira está activado para esta carpeta.",
+    "status.syncingIssues": "Sincronizando incidencias, espere",
     "status.issueUpdated": "{0} actualizada.",
     "status.removalCancelled": "Eliminación cancelada.",
     "status.settingsSaved": "Configuración guardada. Use el botón de prueba para verificar el servidor.",

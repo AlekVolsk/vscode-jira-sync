@@ -128,6 +128,7 @@
     "status.accessRemoved": "存取權已移除，本機檔案已保留。",
     "status.folderDisabled": "此資料夾已停用 Jira。",
     "status.folderEnabled": "此資料夾已啟用 Jira。",
+    "status.syncingIssues": "正在同步議題，請稍候",
     "status.issueUpdated": "已更新 {0}。",
     "status.removalCancelled": "已取消移除。",
     "status.settingsSaved": "設定已儲存。請使用測試按鈕驗證伺服器。",

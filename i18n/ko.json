@@ -128,6 +128,7 @@
     "status.accessRemoved": "액세스를 삭제했습니다. 로컬 파일은 유지됩니다.",
     "status.folderDisabled": "이 폴더에서 Jira가 비활성화되어 있습니다.",
     "status.folderEnabled": "이 폴더에서 Jira가 활성화되어 있습니다.",
+    "status.syncingIssues": "이슈를 동기화하는 중입니다. 잠시 기다려 주세요",
     "status.issueUpdated": "{0} 업데이트 완료.",
     "status.removalCancelled": "삭제가 취소되었습니다.",
     "status.settingsSaved": "설정이 저장되었습니다. 테스트 버튼으로 서버를 확인하세요.",

@@ -74,6 +74,8 @@ The **×** button beside refresh permanently deletes all issue folders currently
 
 ## Keep context up to date
 
+Enable **Jira Sync: Include Issue Heading** (`jiraSync.includeIssueHeading`) to prepend `h1. KEY. Title` followed by a blank line to `task.jira` during import or synchronization. Disabled by default; configurable per workspace folder. The original Jira description follows unchanged, and automatic formatting runs after the complete file is written.
+
 Enable **Jira Sync: Format On Download** (`jiraSync.formatOnDownload`) to format and save downloaded `task.jira` and `comments.jira` using an available Jira formatter, without opening tabs. Disabled by default; outgoing comments are not formatted. Unsaved or concurrently changed documents are left untouched.
 
 Synchronization runs only when you request it. Use **Synchronize** when you want the latest information from Jira.

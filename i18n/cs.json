@@ -128,6 +128,7 @@
     "status.accessRemoved": "Přístup odstraněn. Místní soubory zachovány.",
     "status.folderDisabled": "Jira je pro tuto složku vypnuta.",
     "status.folderEnabled": "Jira je pro tuto složku zapnuta.",
+    "status.syncingIssues": "Synchronizace úloh, čekejte prosím",
     "status.issueUpdated": "{0} aktualizován.",
     "status.removalCancelled": "Odstranění zrušeno.",
     "status.settingsSaved": "Nastavení uloženo. Ověřte server tlačítkem testu.",

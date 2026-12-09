@@ -57,7 +57,7 @@ function addButton(parent, text, command, key) {
     const button = document.createElement('button');
     button.className = 'secondary';
     button.textContent = text;
-    button.disabled = busy;
+    button.disabled = busy && ['sync', 'links', 'comment', 'delete'].includes(command);
     button.addEventListener('click', () => send(command, { key }));
     parent.append(button);
 }
@@ -69,6 +69,8 @@ window.addEventListener('message', ({ data }) => {
     locale = data.locale ?? 'en';
     translate();
     busy = data.busy;
+    byId('operationButtons').hidden = !!data.synchronizing;
+    byId('syncNotice').hidden = !data.synchronizing;
     byId('sort').textContent = descending ? '↓' : '↑';
     byId('sort').title = descending ? t("sort.descending") : t("sort.ascending");
     byId('operations').hidden = !data.configured;
@@ -127,7 +129,7 @@ window.addEventListener('message', ({ data }) => {
             link.append(key, document.createTextNode(` ${issue.summary}`));
             link.addEventListener('click', (event) => {
                 event.preventDefault();
-                if (!busy) send(data.issueClickAction === 'folder' ? 'files' : 'task', { key: issue.key });
+                send(data.issueClickAction === 'folder' ? 'files' : 'task', { key: issue.key });
             });
             title.append(link);
         } else {
@@ -140,8 +142,7 @@ window.addEventListener('message', ({ data }) => {
         const toggle = document.createElement('summary');
         toggle.textContent = '⋮';
         toggle.setAttribute('aria-label', t("issues.actionsLabel", issue.key));
-        toggle.addEventListener('click', (event) => {
-            if (busy) { event.preventDefault(); return; }
+        toggle.addEventListener('click', () => {
             for (const other of document.querySelectorAll('.issue-menu[open]')) {
                 if (other !== menu) other.open = false;
             }

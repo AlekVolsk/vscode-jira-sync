@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Ouvrir task.jira dans l’éditeur.",
     "config.issueClickAction.folder": "Afficher le dossier du ticket dans l’explorateur de VS Code.",
     "config.issueClickAction.none": "Ne rien faire.",
+    "config.includeIssueHeading": "Ajouter la clé et le titre du ticket comme en-tête au début de task.jira lors de l’importation ou de la synchronisation.",
     "config.formatOnDownload": "Appliquer le formatage automatique aux fichiers téléchargés (si un outil de formatage des fichiers Jira est actif)."
 }

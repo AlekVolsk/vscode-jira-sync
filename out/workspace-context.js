@@ -13,6 +13,7 @@ function folderSettings(folder) {
         connectionId: config.get('connectionId', ''),
         serverUrl: config.get('serverUrl', ''),
         workFolder: config.get('workFolder', '.jira'),
+        includeIssueHeading: config.get('includeIssueHeading', false),
         own: config.inspect('connectionId')?.workspaceFolderValue !== undefined,
     };
 }

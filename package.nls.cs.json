@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Otevřít task.jira v editoru.",
     "config.issueClickAction.folder": "Zobrazit složku úlohy v Průzkumníku VS Code.",
     "config.issueClickAction.none": "Nedělat nic.",
+    "config.includeIssueHeading": "Při importu nebo synchronizaci vložit klíč a název úlohy jako nadpis na začátek task.jira.",
     "config.formatOnDownload": "Automaticky formátovat stažené soubory (pokud je aktivní formátovač souborů Jira)."
 }

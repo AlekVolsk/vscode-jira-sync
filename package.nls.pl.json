@@ -10,5 +10,6 @@
     "config.issueClickAction.task": "Otwórz task.jira w edytorze.",
     "config.issueClickAction.folder": "Pokaż folder zgłoszenia w Eksploratorze VS Code.",
     "config.issueClickAction.none": "Nie rób nic.",
+    "config.includeIssueHeading": "Podczas importowania lub synchronizacji dodawać klucz i tytuł zgłoszenia jako nagłówek na początku task.jira.",
     "config.formatOnDownload": "Automatycznie formatować pobrane pliki (jeśli aktywny jest formater plików Jira)."
 }
